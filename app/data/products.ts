@@ -55,6 +55,14 @@ export const CATEGORIES: Category[] = [
     image: "/coffee-bag.jpg",
     itemCount: 3,
   },
+  {
+    slug: "phones",
+    name: "Flagship Phones",
+    subtitle: "Titanium Computational Smartphones",
+    description: "Pro-grade smartphones equipped with 48MP computational sensors and seamless MagSafe integration.",
+    image: "/iphone.png",
+    itemCount: 1,
+  },
 ];
 
 export const PRODUCTS: Product[] = [
@@ -324,6 +332,29 @@ export const PRODUCTS: Product[] = [
       { label: "Elevation", value: "1,900m" },
       { label: "Notes", value: "Jasmine Blossom, White Peach, Honeycomb" },
       { label: "Net Weight", value: "250g / 8.8oz Whole Bean" },
+    ],
+    inStock: true,
+  },
+
+  // --- PHONES ---
+  {
+    id: "phone-iphone-pro",
+    slug: "iphone-pro-titanium",
+    name: "iPhone Pro Flagship",
+    categorySlug: "phones",
+    categoryName: "Flagship Phones",
+    tagline: "Aerospace Titanium • 48MP Pro Fusion • MagSafe",
+    description:
+      "Precision milled titanium enclosure housing a triple-lens computational optical array. Engineered for professional mobile cinematography, Apple Log video capture, and high dynamic range workflow.",
+    badge: "Flagship",
+    image: "/iphone.png",
+    gallery: ["/iphone.png"],
+    specs: [
+      { label: "Optics", value: "48MP Main, Ultra-Wide & 5x Telephoto" },
+      { label: "Display", value: "6.7-inch Super Retina XDR ProMotion" },
+      { label: "Chassis", value: "Grade 5 Brushed Titanium" },
+      { label: "Charging", value: "Qi2 & 15W MagSafe Fast Charge" },
+      { label: "Video", value: "4K 120fps ProRes & Apple Log" },
     ],
     inStock: true,
   },

@@ -1,130 +1,166 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-
-const signatureBlends = [
-  {
-    id: 1,
-    title: 'Precision 01',
-    subtitle: 'WASHED PROCESS',
-    intensity: 'INTENSITY 4/5',
-    image: '/coffee-bag.jpg',
-  },
-  {
-    id: 2,
-    title: 'Monolith 02',
-    subtitle: 'NATURAL PROCESS',
-    intensity: 'INTENSITY 5/5',
-    image: '/coffee-bag.jpg',
-  },
-  {
-    id: 3,
-    title: 'Aura Noir 03',
-    subtitle: 'HONEY PROCESS',
-    intensity: 'INTENSITY 3/5',
-    image: '/coffee-bag.jpg',
-  },
-];
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import { PRODUCTS, Product } from '../data/products';
 
 export default function SignatureCollection() {
+  const [startIndex, setStartIndex] = useState(0);
+  const totalProducts = PRODUCTS.length;
+  // Maximum index so we don't slide into empty space past the last 3 products
+  const maxIndex = Math.max(0, totalProducts - 3);
+
+  const nextSlide = () => {
+    setStartIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const prevSlide = () => {
+    setStartIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
+
   return (
     <section className="w-full bg-[#ffffff] text-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-32">
         {/* =========================================================================
             SECTION 1: SIGNATURE BLEND HEADER (FROM LEFT) + 3 DARK CARDS (FROM RIGHT)
         ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
           {/* Left Text Block - SLIDES FROM LEFT */}
           <motion.div
             initial={{ x: -80, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 pr-0 lg:pr-8"
+            className="lg:col-span-3 pr-0"
           >
-            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-3">
+            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-3 font-semibold">
               COLLECTION 2026 // SERIE NOIRE
             </span>
-            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-black mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-black mb-6">
               Signature Blend.
             </h2>
-            <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-8 max-w-sm font-light">
+            <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-8 max-w-xs font-light">
               Distinctive profiles roasted in small batches to preserve singular notes and aromatic purity. Engineered for demanding palates and repeatable perfection.
             </p>
 
             {/* Slider arrows indicator */}
-            <div className="flex items-center gap-3 pt-4">
-              <button
-                type="button"
-                aria-label="Previous slide"
-                className="w-9 h-9 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center text-neutral-800 transition-all cursor-pointer"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Next slide"
-                className="w-9 h-9 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center text-neutral-800 transition-all cursor-pointer"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+            <div className="flex items-center gap-4 pt-4">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous slide"
+                  className="w-10 h-10 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center text-neutral-800 transition-all cursor-pointer shadow-sm hover:shadow"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next slide"
+                  className="w-10 h-10 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center text-neutral-800 transition-all cursor-pointer shadow-sm hover:shadow"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              <span className="text-[11px] font-mono font-bold tracking-widest text-neutral-500">
+                {(startIndex + 1).toString().padStart(2, '0')} / {totalProducts.toString().padStart(2, '0')}
+              </span>
             </div>
           </motion.div>
 
-          {/* Right Cards: 3 Minimalist Black Monolith Cards - SLIDES FROM RIGHT */}
+          {/* Right Cards: Track of Curated Product Cards */}
           <motion.div
             initial={{ x: 80, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6"
+            className="lg:col-span-9 overflow-hidden w-full pl-0"
           >
-            {signatureBlends.map((blend, idx) => (
-              <motion.div
-                key={blend.id}
-                initial={{ y: 30, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="bg-black text-white rounded-none p-6 sm:p-8 flex flex-col items-center justify-between group cursor-pointer transition-all duration-300 hover:bg-neutral-900 hover:shadow-2xl border border-neutral-900 hover:border-neutral-700"
-              >
-                {/* Product Bag Mockup */}
-                <div className="relative w-full aspect-[3/4] mb-8 overflow-hidden flex items-center justify-center">
-                  <Image
-                    src={blend.image}
-                    alt={blend.title}
-                    fill
-                    className="object-contain p-2 filter grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 25vw"
-                  />
-                </div>
+            {/* Sliding Track: moves by 1 card slot smoothly per click */}
+            <motion.div
+              className="flex gap-5 w-full"
+              animate={{
+                x: `calc(-${startIndex} * (100% / 3 + 1.25rem / 3))`,
+              }}
+              transition={{
+                duration: 0.5,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {PRODUCTS.map((product) => (
+                <div
+                  key={product.id}
+                  className="w-[calc(100%-1rem)] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333333%-0.833rem)] shrink-0"
+                >
+                  <Link
+                    href={`/products/${product.categorySlug}/${product.slug}`}
+                    className="block group transition-all duration-300 p-4 sm:p-5 h-full flex flex-col justify-between"
+                  >
+                    <div>
+                      {/* Top Category & Badge Row */}
+                      <div className="flex items-center justify-between mb-3 text-[10px] font-mono">
+                        <span className="uppercase tracking-widest text-neutral-500 font-medium">
+                          {product.categoryName}
+                        </span>
+                        {product.badge ? (
+                          <span className="uppercase tracking-wider text-[9px] font-bold px-2 py-0.5 bg-black text-white">
+                            {product.badge}
+                          </span>
+                        ) : (
+                          <span className="uppercase tracking-wider text-[9px] text-neutral-400 font-medium">
+                            ARCHIVE
+                          </span>
+                        )}
+                      </div>
 
-                {/* Card Typography */}
-                <div className="w-full text-center">
-                  <div className="flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wider uppercase mb-1">
-                    <span>{blend.title}</span>
-                    <span className="text-neutral-400 font-light text-[10px]">→</span>
-                  </div>
-                  <p className="text-[10px] tracking-widest text-neutral-400 uppercase font-light">
-                    {blend.subtitle}
-                  </p>
-                  <p className="text-[9px] tracking-widest text-neutral-500 uppercase mt-2 font-mono">
-                    {blend.intensity}
-                  </p>
+                      {/* Clean Image Container with smooth hover zoom */}
+                      <div className="relative w-full aspect-[4/5] bg-white  overflow-hidden mb-4 flex items-center justify-center">
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          className="object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                          sizes="(max-width: 768px) 100vw, 30vw"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Typography & Metadata */}
+                    <div className="pt-3 border-t border-neutral-200/60 mt-auto">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <h4 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-tight text-neutral-900 group-hover:text-neutral-600 transition-colors line-clamp-1" title={product.name}>
+                          {product.name}
+                        </h4>
+                        <span className="text-neutral-400 text-xs font-mono group-hover:translate-x-1 group-hover:text-black transition-all shrink-0">
+                          →
+                        </span>
+                      </div>
+                      <p className="text-[10px] font-sans text-neutral-500 uppercase tracking-wider line-clamp-1" title={product.tagline}>
+                        {product.tagline}
+                      </p>
+                      {product.specs?.[0] && (
+                        <p className="text-[9px] font-mono text-neutral-400 uppercase tracking-widest mt-2 truncate">
+                          {product.specs[0].label}: <span className="text-neutral-700 font-semibold">{product.specs[0].value}</span>
+                        </p>
+                      )}
+                    </div>
+                  </Link>
                 </div>
-              </motion.div>
-            ))}
+              ))}
+            </motion.div>
           </motion.div>
         </div>
 
         {/* =========================================================================
-            SECTION 2: THE HOUSE BLEND (TEXT LEFT, OVERLAPPING CARD RIGHT)
+            SECTION 2: FLAGSHIP CAMERA (PIXEL MONO-X)
         ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Text Column - COMES FROM LEFT */}
@@ -135,25 +171,25 @@ export default function SignatureCollection() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 pr-0 lg:pr-8"
           >
-            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-2">
-              MONOCHROME PROFILE
+            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-2 font-semibold">
+              FLAGSHIP OPTICAL BODY // MONOCHROME
             </span>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-black mb-6">
-              The House Blend.
+              Pixel Mono-X Flagship
             </h3>
             <p className="text-neutral-700 text-xs sm:text-sm leading-relaxed mb-4 font-light">
-              Carefully balanced to showcase nuanced acidity layered over decadent dark cacao and toasted almond notes. Every harvest is roasted with precision thermodynamic curves to highlight the sweet balance between origin character and caramelization.
+              Stripped of color filter arrays, the Pixel Mono-X captures pure luminous photon data directly onto its customized sensor. Uncompromised micro-contrast, zero interpolation, and legendary shadow gradation.
             </p>
             <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed mb-8 font-light">
-              Roasted weekly in micro-lots to maintain peak carbon degasification windows. Optimized for both calibrated espresso extractions and crystal-clear immersion pour-overs.
+              Featuring a precision mechanical leaf shutter up to 1/4000s and milled magnesium chassis with matte ceramic finishing.
             </p>
 
-            <button
-              type="button"
-              className="text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
+            <Link
+              href="/products/cameras/pixel-mono-x"
+              className="inline-block text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
             >
-              READ SPECIFICATIONS →
-            </button>
+              VIEW CAMERA DETAILS →
+            </Link>
           </motion.div>
 
           {/* Right Product Graphic Card - COMES FROM RIGHT */}
@@ -164,59 +200,62 @@ export default function SignatureCollection() {
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative flex items-center justify-center"
           >
-            <div className="relative w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] rounded-none p-8 sm:p-10 flex flex-col justify-center items-end bg-neutral-100/70 shadow-xl">
-              {/* Overlapping Bag Image */}
-              <div className="absolute -left-6 sm:-left-12 top-1/2 -translate-y-1/2 w-[160px] sm:w-[220px] aspect-[2/3] drop-shadow-2xl">
+            <Link
+              href="/products/cameras/pixel-mono-x"
+              className="block group w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] rounded-none p-8 sm:p-10 relative bg-[#fdfdfd] shadow-xl  transition-all"
+            >
+              {/* Overlapping Camera Square Photo Card */}
+              <div className="absolute -left-6 sm:-left-12 top-1/2 -translate-y-1/2 w-[170px] sm:w-[220px] aspect-square shadow-2xl overflow-hidden bg-neutral-200">
                 <Image
-                  src="/coffee-bag.jpg"
-                  alt="The House Blend bag"
+                  src="/camera-mono-x-gold.jpg"
+                  alt="Pixel Mono-X Flagship"
                   fill
-                  className="object-contain filter grayscale contrast-125"
-                  sizes="(max-width: 768px) 160px, 220px"
+                  className="object-cover contrast-105 group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 170px, 220px"
                 />
               </div>
 
               {/* Data Specifications inside card */}
-              <div className="w-[50%] sm:w-[55%] space-y-5 text-left pl-4">
+              <div className="w-[50%] sm:w-[55%] space-y-4 text-left pl-4 ml-auto h-full flex flex-col justify-center">
                 <div>
                   <div className="w-5 h-5 rounded-full border border-black flex items-center justify-center mb-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black" />
                   </div>
-                  <h4 className="text-base sm:text-lg font-sans font-bold text-black tracking-wide">
-                    Shamcean
+                  <h4 className="text-base sm:text-lg font-sans font-bold text-black tracking-wide uppercase">
+                    Pixel Mono-X
                   </h4>
+                  <span className="text-[9px] font-mono uppercase text-neutral-500 tracking-wider">M-Mount Monochromatic</span>
                 </div>
 
                 <div>
                   <span className="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold block mb-0.5 font-mono">
-                    Flavor
+                    Sensor
                   </span>
-                  <p className="text-xs sm:text-sm font-medium text-black">
-                    Floral & Dark Cocoa
+                  <p className="text-xs sm:text-sm font-bold text-black">
+                    48.2MP BSI CMOS
                   </p>
                 </div>
 
                 <div>
                   <span className="text-[10px] tracking-widest uppercase text-neutral-500 font-semibold block mb-1 font-mono">
-                    Intensity
+                    Dynamic Range
                   </span>
                   <div className="flex gap-1.5">
-                    {[...Array(4)].map((_, i) => (
+                    {[...Array(5)].map((_, i) => (
                       <span key={i} className="w-2 h-2 rounded-full bg-black" />
                     ))}
-                    <span className="w-2 h-2 rounded-full bg-neutral-300" />
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           </motion.div>
         </div>
 
         {/* =========================================================================
-            SECTION 3: MEDIUM ROAST (OVERLAPPING BLACK CARD LEFT, TEXT RIGHT)
+            SECTION 3: MOBILE POWER & IPHONE ACCESSORY
         ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Graphic: Dark Monolith Card with Overlapping Bag - COMES FROM LEFT */}
+          {/* Left Graphic: Dark Monolith Card with Overlapping iPhone - COMES FROM LEFT */}
           <motion.div
             initial={{ x: -80, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
@@ -224,51 +263,58 @@ export default function SignatureCollection() {
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative flex items-center justify-center order-2 lg:order-1"
           >
-            <div className="relative w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] bg-black text-white rounded-none p-8 sm:p-10 flex flex-col justify-center items-start shadow-2xl">
-              {/* Overlapping bag on the right */}
-              <div className="absolute -right-6 sm:-right-12 top-1/2 -translate-y-1/2 w-[160px] sm:w-[220px] aspect-[2/3] drop-shadow-2xl">
+            <Link
+              href="/products/phones/iphone-pro-titanium"
+              className="block group w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] bg-black text-white rounded-none p-8 sm:p-10 relative shadow-2xl border border-neutral-900 hover:border-neutral-700 transition-all"
+            >
+              {/* Overlapping iPhone square image matching camera section */}
+              <div className="absolute -right-6 sm:-right-12 top-1/2 -translate-y-1/2 w-[160px] sm:w-[220px] aspect-square drop-shadow-2xl">
                 <Image
-                  src="/coffee-bag.jpg"
-                  alt="Medium Roast pouch"
+                  src="/iphone.png"
+                  alt="iPhone Pro Titanium Flagship"
                   fill
-                  className="object-contain filter contrast-125"
+                  className="object-contain filter contrast-125 group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 160px, 220px"
                 />
               </div>
 
               {/* Data Specifications inside dark card */}
-              <div className="w-[50%] sm:w-[55%] space-y-6 text-left pr-4">
+              <div className="w-[50%] sm:w-[55%] space-y-4 text-left pr-4 h-full flex flex-col justify-center">
+                <div>
+                  <h4 className="text-base sm:text-lg font-sans font-bold text-white tracking-wide uppercase">
+                    iPhone Pro Flagship
+                  </h4>
+                  <span className="text-[9px] font-mono uppercase text-neutral-400">Titanium // Super Retina</span>
+                </div>
+
                 <div>
                   <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-semibold block mb-1 font-mono">
-                    Flavor
+                    Optical System
                   </span>
                   <p className="text-xs sm:text-sm font-medium text-white">
-                    Blackberry & Espresso
+                    48MP Fusion & 5x Telephoto
                   </p>
                 </div>
 
                 <div>
                   <span className="text-[10px] tracking-widest uppercase text-neutral-400 font-semibold block mb-1.5 font-mono">
-                    Intensity
+                    Charging & Dock
                   </span>
-                  <div className="flex gap-1.5">
-                    {[...Array(4)].map((_, i) => (
-                      <span key={i} className="w-2 h-2 rounded-full bg-white" />
-                    ))}
-                    <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-white">
+                    Qi2 & MagSafe Certified
+                  </p>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold tracking-wider uppercase text-neutral-300">
-                      Harvest
+                      Chassis
                     </span>
-                    <span className="text-[10px] text-neutral-400 font-mono">2026/A NOIR</span>
+                    <span className="text-[10px] text-neutral-400 font-mono">Aerospace Grade 5 Titanium</span>
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           </motion.div>
 
           {/* Right Text Column - COMES FROM RIGHT */}
@@ -279,25 +325,25 @@ export default function SignatureCollection() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 pl-0 lg:pl-8 order-1 lg:order-2"
           >
-            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-2">
-              ROAST PROFILE
+            <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase block mb-2 font-semibold">
+              MOBILE COMPUTATIONAL OPTICS // IPHONE
             </span>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-black mb-6">
-              Medium Roast.
+              iPhone Pro Series
             </h3>
             <p className="text-neutral-700 text-xs sm:text-sm leading-relaxed mb-4 font-light">
-              Roasted slightly past first crack to unlock deeper body while preserving vibrant notes. Developed for smooth, lingering mouthfeel with zero unpleasant bitterness.
+              Precision milled titanium enclosure housing a triple-lens computational optical array. Engineered for professional mobile cinematography, Log video capture, and high dynamic range workflow.
             </p>
             <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed mb-8 font-light">
-              Sealed in nitrogen-flushed recyclable pouches with one-way degassing valves to guarantee cellar freshness for up to 90 days.
+              Fully compatible with our studio MagSafe powerbanks, rapid dual battery hubs, and field rigs with official brand agency warranty.
             </p>
 
-            <button
-              type="button"
-              className="text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
+            <Link
+              href="/products/phones/iphone-pro-titanium"
+              className="inline-block text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
             >
-              READ SPECIFICATIONS →
-            </button>
+              VIEW PRODUCT DETAILS →
+            </Link>
           </motion.div>
         </div>
       </div>
