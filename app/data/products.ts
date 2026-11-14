@@ -6,8 +6,6 @@ export interface Product {
   categoryName: string;
   tagline: string;
   description: string;
-  price: number;
-  currency: string;
   badge?: string;
   image: string;
   gallery?: string[];
@@ -70,8 +68,6 @@ export const PRODUCTS: Product[] = [
     tagline: "48MP True Monochrome Full-Frame Sensor",
     description:
       "Stripped of color filter arrays, the Pixel Mono-X captures pure luminous photon data directly onto its customized sensor. Uncompromised micro-contrast, zero interpolation, and legendary shadow gradation.",
-    price: 3890,
-    currency: "USD",
     badge: "Flagship",
     image: "/camera-hero.jpg",
     gallery: ["/camera-hero.jpg", "/camera-detail.jpg", "/camera-hand.jpg"],
@@ -94,8 +90,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Fixed 35mm f/1.8 Street Documentary Camera",
     description:
       "Ultra-quiet leaf shutter and whisper-quiet zone focusing made for candid street and travel storytelling. Compact enough for everyday carry with a razor-sharp integrated optic.",
-    price: 1950,
-    currency: "USD",
     badge: "New Release",
     image: "/camera-hand.jpg",
     gallery: ["/camera-hand.jpg", "/camera-detail.jpg", "/camera-hero.jpg"],
@@ -117,8 +111,6 @@ export const PRODUCTS: Product[] = [
     tagline: "100MP Medium Format Computational Body",
     description:
       "Unparalleled resolution for gallery exhibitions and luxury commercial campaigns. Featuring 16-bit color depth processing and 5-axis sensor-shift stabilization.",
-    price: 5990,
-    currency: "USD",
     badge: "Studio Edition",
     image: "/camera-detail.jpg",
     gallery: ["/camera-detail.jpg", "/camera-hero.jpg", "/lifestyle-sunset.jpg"],
@@ -140,8 +132,6 @@ export const PRODUCTS: Product[] = [
     tagline: "True Mechanical Split-Image Rangefinder",
     description:
       "Pure photography stripped of menus and clutter. Coupled mechanical rangefinder focusing with a tactile analog dial cluster and instantaneous response.",
-    price: 4450,
-    currency: "USD",
     image: "/lifestyle-urban.jpg",
     gallery: ["/lifestyle-urban.jpg", "/camera-hero.jpg"],
     specs: [
@@ -163,8 +153,6 @@ export const PRODUCTS: Product[] = [
     tagline: "The Reference Normal Prime for Cinematic Depth",
     description:
       "Formulated with rare earth glass elements to yield creamy bokeh and zero field curvature. Features an aperture ring with tactile click-stops that de-clicks for video with a flip of a toggle.",
-    price: 1190,
-    currency: "USD",
     badge: "Editor's Choice",
     image: "/camera-detail.jpg",
     gallery: ["/camera-detail.jpg", "/camera-hero.jpg"],
@@ -186,8 +174,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Pocketable Pancake Prime for Street Creators",
     description:
       "Measuring only 22mm deep, this optic turns any camera into a low-profile street machine. Razor-sharp across all frame corners right from wide open.",
-    price: 780,
-    currency: "USD",
     image: "/camera-hand.jpg",
     gallery: ["/camera-hand.jpg", "/camera-detail.jpg"],
     specs: [
@@ -207,8 +193,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Dreamlike Subject Separation and Rendering",
     description:
       "A monumental portrait optic engineered for extreme low-light clarity and ultra-shallow depth of field. Hand-assembled in small batches.",
-    price: 1850,
-    currency: "USD",
     badge: "Master Serie",
     image: "/camera-hero.jpg",
     gallery: ["/camera-hero.jpg", "/lifestyle-boat.jpg"],
@@ -231,8 +215,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Camera-Stylized MagSafe 15,000mAh Battery Dock",
     description:
       "Crafted with genuine camera dial aesthetics and tactile mechanical click switches. Delivers 65W GaN fast charging via USB-C PD and 15W Qi2 magnetic wireless fast charging.",
-    price: 189,
-    currency: "USD",
     badge: "Trending",
     image: "/das.png",
     gallery: ["/das.png", "/duos.png", "/dup.png"],
@@ -254,8 +236,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Dual Battery Rapid Charger & Backup Hub",
     description:
       "Simultaneously recharge two camera battery packs in under 45 minutes with precision OLED percentage status gauges.",
-    price: 145,
-    currency: "USD",
     image: "/duos.png",
     gallery: ["/duos.png", "/das.png"],
     specs: [
@@ -274,8 +254,6 @@ export const PRODUCTS: Product[] = [
     tagline: "High-Tensile Climbing Cord & Italian Leather Ends",
     description:
       "Engineered to support heavy camera rigs with ease and zero neck fatigue. Precision quick-release anchor connectors tested up to 80kg of load.",
-    price: 85,
-    currency: "USD",
     image: "/bagg.png",
     gallery: ["/bagg.png", "/dup.png"],
     specs: [
@@ -296,8 +274,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Washed Process • Intensity 4/5 • Bergamot & Dark Cocoa",
     description:
       "Grown at 2,100 meters above sea level in Yirgacheffe, roasted to highlight crystal clarity, bright citric acidity, and a lingering cocoa finish.",
-    price: 28,
-    currency: "USD",
     badge: "Single Origin",
     image: "/coffee-bag.jpg",
     gallery: ["/coffee-bag.jpg"],
@@ -319,8 +295,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Natural Process • Intensity 5/5 • Black Cherry & Molasses",
     description:
       "Deep, heavy, and visceral. Sun-dried in cherry for 28 days to create thick body, syrupy mouthfeel, and bold dark fruit sweetness.",
-    price: 32,
-    currency: "USD",
     badge: "Limited Lot",
     image: "/coffee-bag.jpg",
     gallery: ["/coffee-bag.jpg"],
@@ -342,8 +316,6 @@ export const PRODUCTS: Product[] = [
     tagline: "Honey Process • Intensity 3/5 • Jasmine & White Peach",
     description:
       "An aromatic powerhouse with delicate floral top notes and candied sweetness. Roasted light-medium to preserve complex floral volatiles.",
-    price: 30,
-    currency: "USD",
     image: "/coffee-bag.jpg",
     gallery: ["/coffee-bag.jpg"],
     specs: [

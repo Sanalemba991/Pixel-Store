@@ -17,28 +17,24 @@ const bagVariants = [
     {
         id: 1,
         name: "Monochrome Matte Messenger",
-        price: "$149.00",
         image: "/das.png",
         thumb: "/vintage-bag.jpg",
     },
     {
         id: 2,
         name: "Obsidian Canvas SLR Holster",
-        price: "$165.00",
         image: "/das.png",
         thumb: "/vintage-bag.jpg",
     },
     {
         id: 3,
         name: "Pure Onyx Vintage Bag",
-        price: "$180.00",
         image: "/das.png",
         thumb: "/vintage-bag.jpg",
     },
     {
         id: 4,
         name: "Stealth Black Rugged Pack",
-        price: "$155.00",
         image: "/vintage-bag.jpg",
         thumb: "/vintage-bag.jpg",
     },

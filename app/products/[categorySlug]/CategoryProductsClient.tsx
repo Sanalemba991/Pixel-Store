@@ -89,11 +89,10 @@ export default function CategoryProductsClient({
                 <Link
                   key={cat.slug}
                   href={`/products/${cat.slug}`}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 ${
-                    isActive
-                      ? "bg-black text-white font-bold shadow-md"
-                      : "bg-neutral-100 text-neutral-600 hover:text-black hover:bg-neutral-200"
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 ${isActive
+                    ? "bg-black text-white font-bold shadow-md"
+                    : "bg-neutral-100 text-neutral-600 hover:text-black hover:bg-neutral-200"
+                    }`}
                 >
                   {cat.name}
                 </Link>
@@ -110,101 +109,50 @@ export default function CategoryProductsClient({
         </div>
       </div>
 
-      {/* Products Grid */}
-      <section className="py-20 sm:py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-          {products.map((product, idx) => {
-            const fromLeft = idx % 2 === 0;
-            return (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, x: fromLeft ? -40 : 40, y: 20 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
+      {/* Products Grid Section - Matching Categories Grid Layout */}
+      <section className="py-16 sm:py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+        <div className="flex items-center justify-between mb-8 border-b border-neutral-300 pb-3">
+          <span className="text-xs font-mono tracking-widest uppercase text-neutral-500 font-semibold">
+            [ 01 // PRODUCTS CATALOGUE ]
+          </span>
+          <span className="text-xs font-mono text-neutral-500 font-medium">
+            {products.length} {products.length === 1 ? "Product" : "Products"} Available
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {products.map((product) => (
+            <div key={product.id} className="group">
+              <Link
+                href={`/products/${category.slug}/${product.slug}`}
+                className="block"
               >
-                <Link
-                  href={`/products/${category.slug}/${product.slug}`}
-                  className="group block bg-white border border-neutral-200 hover:border-black transition-all duration-500 h-full flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-2xl"
-                >
-                  {/* Product Image Area */}
-                  <div className="relative aspect-[4/3] w-full bg-neutral-100 overflow-hidden border-b border-neutral-200">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      className="object-cover filter contrast-105 transition-transform duration-700 ease-out group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
+                {/* 100% Pure clean image container - NO overlay, NO text inside */}
+                <div className="relative w-full aspect-[3/4] bg-[#f5f5f5] overflow-hidden flex items-center justify-center">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                </div>
 
-                    {/* Status badges */}
-                    <div className="absolute top-4 left-4 z-10 flex gap-2">
-                      {product.badge && (
-                        <span className="px-2.5 py-1 bg-black text-white text-[10px] font-mono font-bold tracking-widest uppercase shadow-md">
-                          {product.badge}
-                        </span>
-                      )}
-                      {!product.inStock && (
-                        <span className="px-2.5 py-1 bg-red-600 text-white text-[10px] font-mono font-bold tracking-widest uppercase shadow-md">
-                          Backorder
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Body Info */}
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-baseline justify-between mb-2">
-                        <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-500 font-semibold">
-                          {product.categoryName}
-                        </span>
-                        <span className="text-base font-mono font-bold text-[#111111]">
-                          ${product.price.toLocaleString()}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl font-sans font-bold text-[#111111] tracking-tight group-hover:text-neutral-700 transition-colors">
-                        {product.name}
-                      </h3>
-                      <p className="text-xs text-neutral-600 mt-2 font-light leading-relaxed line-clamp-2">
-                        {product.tagline}
-                      </p>
-
-                      {/* Snippet Specs */}
-                      <div className="mt-5 pt-4 border-t border-neutral-200 space-y-1.5">
-                        {product.specs.slice(0, 2).map((s) => (
-                          <div
-                            key={s.label}
-                            className="flex justify-between text-[11px] font-mono"
-                          >
-                            <span className="text-neutral-500">{s.label}:</span>
-                            <span className="text-neutral-800 font-medium truncate max-w-[170px]">
-                              {s.value}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* CTA link */}
-                    <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-black font-bold group-hover:translate-x-1 transition-all">
-                      <span>View Specifications</span>
-                      <svg
-                        className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
+                {/* All data strictly OUTSIDE & BELOW the image */}
+                <div className="pt-3 pb-1">
+                  <span className="block text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase text-neutral-500">
+                    {product.badge || category.slug.replace("-", " ")}
+                  </span>
+                  <h3 className="text-xs sm:text-sm font-sans font-bold tracking-wide uppercase text-neutral-900 mt-0.5 group-hover:text-neutral-600 transition-colors">
+                    {product.name}
+                  </h3>
+                  <p className="text-[10px] font-sans uppercase tracking-wider text-neutral-400 mt-0.5 line-clamp-1">
+                    {product.tagline || (product.specs?.length ? `${product.specs.length} COLORES` : "3 COLORES")}
+                  </p>
+                </div>
+              </Link>
+            </div>
+          ))}
         </div>
       </section>
     </div>

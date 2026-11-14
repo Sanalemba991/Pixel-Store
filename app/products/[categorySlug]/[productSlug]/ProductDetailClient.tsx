@@ -4,7 +4,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "../../../data/products";
 
 interface ProductDetailClientProps {
@@ -19,12 +19,22 @@ export default function ProductDetailClient({
   const [selectedImage, setSelectedImage] = useState(
     product.gallery && product.gallery.length > 0 ? product.gallery[0] : product.image
   );
-  const [quantity, setQuantity] = useState(1);
-  const [added, setAdded] = useState(false);
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
+  const [enquiryForm, setEnquiryForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: `Hello, I would like to enquire about the ${product.name}.`,
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleAddToCart = () => {
-    setAdded(true);
-    setTimeout(() => setAdded(false), 3000);
+  const handleEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setIsEnquiryOpen(false);
+    }, 2500);
   };
 
   return (
@@ -97,11 +107,10 @@ export default function ProductDetailClient({
                     key={i}
                     type="button"
                     onClick={() => setSelectedImage(img)}
-                    className={`relative w-24 h-24 shrink-0 border-2 overflow-hidden bg-white transition-all cursor-pointer ${
-                      selectedImage === img
-                        ? "border-black scale-105 shadow-md"
-                        : "border-neutral-300 hover:border-neutral-600 opacity-75 hover:opacity-100"
-                    }`}
+                    className={`relative w-24 h-24 shrink-0 border-2 overflow-hidden bg-white transition-all cursor-pointer ${selectedImage === img
+                      ? "border-black scale-105 shadow-md"
+                      : "border-neutral-300 hover:border-neutral-600 opacity-75 hover:opacity-100"
+                      }`}
                   >
                     <Image
                       src={img}
@@ -138,19 +147,10 @@ export default function ProductDetailClient({
                 </span>
               </div>
 
-              {/* Title & Price */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-black tracking-tight text-[#111111] uppercase leading-tight mb-4">
+              {/* Title */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-black tracking-tight text-[#111111] uppercase leading-tight mb-6">
                 {product.name}
               </h1>
-
-              <div className="flex items-baseline gap-4 mb-6">
-                <span className="text-3xl sm:text-4xl font-mono font-bold text-[#111111]">
-                  ${product.price.toLocaleString()}
-                </span>
-                <span className="text-xs font-mono uppercase text-neutral-500 font-semibold">
-                  {product.currency} / VAT Inclusive
-                </span>
-              </div>
 
               <p className="text-sm font-light text-neutral-600 leading-relaxed pb-6 border-b border-neutral-200">
                 {product.description}
@@ -174,58 +174,23 @@ export default function ProductDetailClient({
                 ))}
               </div>
 
-              {/* Quantity and Actions */}
+              {/* Product Enquiry Action */}
               <div className="pt-6 space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center border border-neutral-300 bg-[#f8f9fa] px-3 py-2">
-                    <button
-                      type="button"
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="text-neutral-600 hover:text-black px-2 py-1 text-sm font-mono cursor-pointer font-bold"
-                    >
-                      -
-                    </button>
-                    <span className="px-4 text-sm font-mono font-bold text-[#111111]">{quantity}</span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="text-neutral-600 hover:text-black px-2 py-1 text-sm font-mono cursor-pointer font-bold"
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleAddToCart}
-                    className="flex-1 py-3.5 px-8 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 shadow-lg cursor-pointer text-center"
-                  >
-                    {added ? "✓ Added to Order" : "Add to Order"}
-                  </button>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="block text-center w-full py-3 border border-black text-black text-xs font-mono uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300 font-bold"
+                <button
+                  type="button"
+                  onClick={() => setIsEnquiryOpen(true)}
+                  className="w-full py-4 px-8 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 shadow-lg cursor-pointer text-center flex items-center justify-center gap-2 group"
                 >
-                  Book In-Person Studio Trial (Dubai)
-                </Link>
-              </div>
-
-              {/* Reassurance points */}
-              <div className="pt-8 grid grid-cols-2 gap-4 text-[11px] font-mono text-neutral-500">
-                <div className="flex items-center gap-2">
-                  <svg className="w-4 h-4 text-black shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                  <span>Product Enquiry</span>
+                  <svg
+                    className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
-                  <span>2-Year Official Agency Warranty</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <svg className="w-4 h-4 text-black shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>Same-Day UAE Express Dispatch</span>
-                </div>
+                </button>
               </div>
             </div>
           </motion.div>
@@ -242,7 +207,7 @@ export default function ProductDetailClient({
                   MORE FROM {product.categoryName.toUpperCase()}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-sans font-bold text-[#111111] uppercase">
-                  Similar Hardware
+                  Similar Products
                 </h2>
               </div>
               <Link
@@ -272,10 +237,7 @@ export default function ProductDetailClient({
                   <h3 className="text-base font-sans font-bold text-[#111111] group-hover:text-neutral-700 transition-colors">
                     {rel.name}
                   </h3>
-                  <div className="flex justify-between items-center mt-3 pt-3 border-t border-neutral-200">
-                    <span className="text-sm font-mono font-bold text-[#111111]">
-                      ${rel.price.toLocaleString()}
-                    </span>
+                  <div className="flex justify-end items-center mt-3 pt-3 border-t border-neutral-200">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 group-hover:text-black font-bold">
                       Inspect →
                     </span>
@@ -286,6 +248,140 @@ export default function ProductDetailClient({
           </div>
         </section>
       )}
+
+      {/* Product Enquiry Modal / Drawer */}
+      <AnimatePresence>
+        {isEnquiryOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsEnquiryOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-lg bg-white border border-neutral-300 shadow-2xl p-6 sm:p-8 z-10 max-h-[90vh] overflow-y-auto"
+            >
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setIsEnquiryOpen(false)}
+                className="absolute top-5 right-5 text-neutral-400 hover:text-black transition-colors"
+                aria-label="Close Enquiry Modal"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <div className="mb-6">
+                <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-500 block mb-1 font-bold">
+                  CONCIERGE & HARDWARE DESK
+                </span>
+                <h3 className="text-xl sm:text-2xl font-sans font-black uppercase text-[#111111] tracking-tight">
+                  Product Enquiry
+                </h3>
+                <p className="text-xs font-mono text-neutral-500 mt-1">
+                  Enquiring about: <span className="font-bold text-neutral-800">{product.name}</span>
+                </p>
+              </div>
+
+              {submitted ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="py-12 text-center"
+                >
+                  <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h4 className="text-base font-sans font-bold uppercase tracking-tight text-neutral-900 mb-2">
+                    Enquiry Submitted Successfully
+                  </h4>
+                  <p className="text-xs font-mono text-neutral-600">
+                    Our technical concierge will contact you within 2 hours.
+                  </p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleEnquirySubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-[10px] font-mono uppercase tracking-widest text-neutral-600 mb-1 font-semibold">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={enquiryForm.name}
+                      onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })}
+                      placeholder="e.g. John Doe"
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-[#f8f9fa] border border-neutral-300 focus:border-black focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[10px] font-mono uppercase tracking-widest text-neutral-600 mb-1 font-semibold">
+                        Email Address *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={enquiryForm.email}
+                        onChange={(e) => setEnquiryForm({ ...enquiryForm, email: e.target.value })}
+                        placeholder="john@example.com"
+                        className="w-full px-3.5 py-2.5 text-xs font-mono bg-[#f8f9fa] border border-neutral-300 focus:border-black focus:outline-none transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-mono uppercase tracking-widest text-neutral-600 mb-1 font-semibold">
+                        Phone / WhatsApp
+                      </label>
+                      <input
+                        type="tel"
+                        value={enquiryForm.phone}
+                        onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
+                        placeholder="+971 50 123 4567"
+                        className="w-full px-3.5 py-2.5 text-xs font-mono bg-[#f8f9fa] border border-neutral-300 focus:border-black focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-mono uppercase tracking-widest text-neutral-600 mb-1 font-semibold">
+                      Message / Special Requirements
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={enquiryForm.message}
+                      onChange={(e) => setEnquiryForm({ ...enquiryForm, message: e.target.value })}
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-[#f8f9fa] border border-neutral-300 focus:border-black focus:outline-none transition-colors resize-none"
+                    />
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="w-full py-3.5 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 cursor-pointer"
+                    >
+                      Send Product Enquiry
+                    </button>
+                  </div>
+                </form>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

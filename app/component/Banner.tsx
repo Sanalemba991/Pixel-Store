@@ -9,7 +9,6 @@ const bagVariants = [
     {
         id: 1,
         name: 'Monochrome Matte Messenger',
-        price: '$149.00',
         image: '/duos.png',
         thumb: '/das.png',
         tag: 'SPECIAL EDITION',
@@ -18,7 +17,6 @@ const bagVariants = [
     {
         id: 2,
         name: 'Obsidian Canvas SLR Holster',
-        price: '$165.00',
         image: '/duo.png',
         thumb: '/bagg.png',
         tag: 'LIMITED RUN',
@@ -27,7 +25,6 @@ const bagVariants = [
     {
         id: 3,
         name: 'Pure Onyx Vintage Bag',
-        price: '$180.00',
         image: '/duo.png',
         thumb: '/das.png',
         tag: 'STUDIO CRAFT',
