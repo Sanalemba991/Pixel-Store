@@ -1,16 +1,30 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PRODUCTS, Product } from '../data/products';
 
+const subscribeResize = (cb: () => void) => {
+  window.addEventListener('resize', cb);
+  return () => window.removeEventListener('resize', cb);
+};
+
+const getVisibleCount = () => {
+  if (typeof window === 'undefined') return 3;
+  if (window.innerWidth < 640) return 1;
+  if (window.innerWidth < 768) return 2;
+  return 3;
+};
+
 export default function SignatureCollection() {
   const [startIndex, setStartIndex] = useState(0);
+  const visibleCount = useSyncExternalStore(subscribeResize, getVisibleCount, () => 3);
   const totalProducts = PRODUCTS.length;
-  // Maximum index so we don't slide into empty space past the last 3 products
-  const maxIndex = Math.max(0, totalProducts - 3);
+  // Maximum index so we don't slide into empty space past the visible cards
+  const maxIndex = Math.max(0, totalProducts - visibleCount);
+  const activeIndex = Math.min(startIndex, maxIndex);
 
   const nextSlide = () => {
     setStartIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
@@ -21,8 +35,8 @@ export default function SignatureCollection() {
   };
 
   return (
-    <section className="w-full bg-[#ffffff] text-black py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto space-y-32">
+    <section className="w-full bg-[#ffffff] text-black py-16 sm:py-24 lg:py-32 px-5 sm:px-10 lg:px-16 overflow-hidden">
+      <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 lg:space-y-32">
         {/* =========================================================================
             SECTION 1: SIGNATURE BLEND HEADER (FROM LEFT) + 3 DARK CARDS (FROM RIGHT)
         ========================================================================= */}
@@ -71,7 +85,7 @@ export default function SignatureCollection() {
               </div>
 
               <span className="text-[11px] font-mono font-bold tracking-widest text-neutral-500">
-                {(startIndex + 1).toString().padStart(2, '0')} / {totalProducts.toString().padStart(2, '0')}
+                {(activeIndex + 1).toString().padStart(2, '0')} / {totalProducts.toString().padStart(2, '0')}
               </span>
             </div>
           </motion.div>
@@ -88,7 +102,7 @@ export default function SignatureCollection() {
             <motion.div
               className="flex gap-5 w-full"
               animate={{
-                x: `calc(-${startIndex} * (100% / 3 + 1.25rem / 3))`,
+                x: `calc(-${activeIndex} * (100% / ${visibleCount} + 1.25rem / ${visibleCount}))`,
               }}
               transition={{
                 duration: 0.5,
@@ -98,11 +112,11 @@ export default function SignatureCollection() {
               {PRODUCTS.map((product) => (
                 <div
                   key={product.id}
-                  className="w-[calc(100%-1rem)] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333333%-0.833rem)] shrink-0"
+                  className="w-full sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333333%-0.833rem)] shrink-0"
                 >
                   <Link
                     href={`/products/${product.categorySlug}/${product.slug}`}
-                    className="block group transition-all duration-300 p-4 sm:p-5 h-full flex flex-col justify-between"
+                    className="block group transition-all duration-300 p-2 sm:p-5 h-full flex flex-col justify-between"
                   >
                     <div>
                       {/* Top Category & Badge Row */}
@@ -162,7 +176,7 @@ export default function SignatureCollection() {
         {/* =========================================================================
             SECTION 2: FLAGSHIP CAMERA (PIXEL MONO-X)
         ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Text Column - COMES FROM LEFT */}
           <motion.div
             initial={{ x: -80, opacity: 0 }}
@@ -202,21 +216,21 @@ export default function SignatureCollection() {
           >
             <Link
               href="/products/cameras/pixel-mono-x"
-              className="block group w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] rounded-none p-8 sm:p-10 relative bg-[#fdfdfd] shadow-xl  transition-all"
+              className="flex flex-col sm:block group w-full max-w-md sm:aspect-[1.2/1] rounded-none p-5 sm:p-10 relative bg-[#fdfdfd] shadow-xl transition-all"
             >
-              {/* Overlapping Camera Square Photo Card */}
-              <div className="absolute -left-6 sm:-left-12 top-1/2 -translate-y-1/2 w-[170px] sm:w-[220px] aspect-square shadow-2xl overflow-hidden bg-neutral-200">
+              {/* Camera Square Photo Card (stacked cleanly on mobile, overlapping on sm+) */}
+              <div className="relative sm:absolute sm:-left-12 sm:top-1/2 sm:-translate-y-1/2 w-full aspect-[4/3] sm:w-[220px] sm:aspect-square mb-5 sm:mb-0 shadow-2xl overflow-hidden bg-neutral-200">
                 <Image
                   src="/camera-mono-x-gold.jpg"
                   alt="Pixel Mono-X Flagship"
                   fill
                   className="object-cover contrast-105 group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 170px, 220px"
+                  sizes="(max-width: 640px) 100vw, 220px"
                 />
               </div>
 
               {/* Data Specifications inside card */}
-              <div className="w-[50%] sm:w-[55%] space-y-4 text-left pl-4 ml-auto h-full flex flex-col justify-center">
+              <div className="w-full sm:w-[55%] space-y-3 sm:space-y-4 text-left sm:pl-4 sm:ml-auto sm:h-full flex flex-col justify-center">
                 <div>
                   <div className="w-5 h-5 rounded-full border border-black flex items-center justify-center mb-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-black" />
@@ -254,7 +268,7 @@ export default function SignatureCollection() {
         {/* =========================================================================
             SECTION 3: MOBILE POWER & IPHONE ACCESSORY
         ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Graphic: Dark Monolith Card with Overlapping iPhone - COMES FROM LEFT */}
           <motion.div
             initial={{ x: -80, opacity: 0 }}
@@ -265,21 +279,21 @@ export default function SignatureCollection() {
           >
             <Link
               href="/products/phones/iphone-pro-titanium"
-              className="block group w-full max-w-md aspect-[4/3] sm:aspect-[1.2/1] bg-black text-white rounded-none p-8 sm:p-10 relative shadow-2xl border border-neutral-900 hover:border-neutral-700 transition-all"
+              className="flex flex-col sm:block group w-full max-w-md sm:aspect-[1.2/1] bg-black text-white rounded-none p-5 sm:p-10 relative shadow-2xl border border-neutral-900 hover:border-neutral-700 transition-all"
             >
-              {/* Overlapping iPhone square image matching camera section */}
-              <div className="absolute -right-6 sm:-right-12 top-1/2 -translate-y-1/2 w-[160px] sm:w-[220px] aspect-square drop-shadow-2xl">
+              {/* iPhone square image (stacked cleanly on mobile, overlapping on sm+) */}
+              <div className="relative sm:absolute sm:-right-12 sm:top-1/2 sm:-translate-y-1/2 w-full aspect-[4/3] sm:w-[220px] sm:aspect-square mb-5 sm:mb-0 drop-shadow-2xl">
                 <Image
                   src="/iphone.png"
                   alt="iPhone Pro Titanium Flagship"
                   fill
                   className="object-contain filter contrast-125 group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 160px, 220px"
+                  sizes="(max-width: 640px) 100vw, 220px"
                 />
               </div>
 
               {/* Data Specifications inside dark card */}
-              <div className="w-[50%] sm:w-[55%] space-y-4 text-left pr-4 h-full flex flex-col justify-center">
+              <div className="w-full sm:w-[55%] space-y-3 sm:space-y-4 text-left sm:pr-4 sm:h-full flex flex-col justify-center">
                 <div>
                   <h4 className="text-base sm:text-lg font-sans font-bold text-white tracking-wide uppercase">
                     iPhone Pro Flagship

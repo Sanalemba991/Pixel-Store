@@ -44,11 +44,10 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
             initial={{ y: -60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 flex justify-center ${
-                isScrolled
+            className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 flex flex-col items-center ${isScrolled
                     ? 'bg-black/90 backdrop-blur-md border-b border-white/10 py-3 shadow-2xl'
                     : 'bg-transparent py-4 border-b border-transparent'
-            }`}
+                }`}
         >
             <div className="w-full max-w-7xl px-6 sm:px-8 lg:px-12 flex items-center justify-between relative">
                 {/* Brand Logo - ALWAYS VISIBLE */}
@@ -88,18 +87,16 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={`relative px-4 sm:px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full flex items-center gap-1.5 ${
-                                        isActive
+                                    className={`relative px-4 sm:px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full flex items-center gap-1.5 ${isActive
                                             ? 'text-black bg-white shadow-lg'
                                             : 'text-neutral-300 hover:text-white hover:bg-white/10'
-                                    }`}
+                                        }`}
                                 >
                                     {link.name}
                                     {link.badge && (
                                         <span
-                                            className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-tight ${
-                                                isActive ? 'bg-black text-white' : 'bg-white text-black'
-                                            }`}
+                                            className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-tight ${isActive ? 'bg-black text-white' : 'bg-white text-black'
+                                                }`}
                                         >
                                             {link.badge}
                                         </span>
@@ -131,19 +128,16 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                         aria-label="Toggle mobile menu"
                     >
                         <span
-                            className={`h-0.5 w-5 bg-white rounded-full transition-transform ${
-                                mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-                            }`}
+                            className={`h-0.5 w-5 bg-white rounded-full transition-transform ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
+                                }`}
                         />
                         <span
-                            className={`h-0.5 w-4 bg-white rounded-full transition-opacity ${
-                                mobileMenuOpen ? 'opacity-0' : ''
-                            }`}
+                            className={`h-0.5 w-4 bg-white rounded-full transition-opacity ${mobileMenuOpen ? 'opacity-0' : ''
+                                }`}
                         />
                         <span
-                            className={`h-0.5 w-5 bg-white rounded-full transition-transform ${
-                                mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-                            }`}
+                            className={`h-0.5 w-5 bg-white rounded-full transition-transform ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
+                                }`}
                         />
                     </button>
                 </div>
@@ -151,7 +145,7 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
 
             {/* Mobile Dropdown Menu */}
             {mobileMenuOpen && (
-                <div className="md:hidden mt-3 px-6 py-4 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col gap-3 shadow-2xl">
+                <div className="md:hidden w-full mt-3 px-6 py-4 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col gap-3 shadow-2xl">
                     {navLinks.map((link) => {
                         const isActive = isLinkActive(link.href);
                         return (
@@ -159,16 +153,14 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`flex items-center justify-between py-2 text-sm font-medium tracking-wider uppercase border-b border-white/5 transition-colors ${
-                                    isActive ? 'text-white font-bold' : 'text-neutral-300 hover:text-white'
-                                }`}
+                                className={`flex items-center justify-between py-2 text-sm font-medium tracking-wider uppercase border-b border-white/5 transition-colors ${isActive ? 'text-white font-bold' : 'text-neutral-300 hover:text-white'
+                                    }`}
                             >
                                 <span>{link.name}</span>
                                 {link.badge && (
                                     <span
-                                        className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                                            isActive ? 'bg-white text-black' : 'bg-neutral-800 text-neutral-300'
-                                        }`}
+                                        className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${isActive ? 'bg-white text-black' : 'bg-neutral-800 text-neutral-300'
+                                            }`}
                                     >
                                         {link.badge}
                                     </span>
