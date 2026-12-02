@@ -110,13 +110,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products/power-accessories" className="hover:text-white transition-colors">
-                  Power & Accessories
+                <Link href="/products/action-gimbals" className="hover:text-white transition-colors">
+                  Action & Gimbals
                 </Link>
               </li>
               <li>
-                <Link href="/products/roast-blends" className="hover:text-white transition-colors">
-                  Studio Roast Blends
+                <Link href="/products/studio-lighting" className="hover:text-white transition-colors">
+                  Studio Lighting
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/audio-microphones" className="hover:text-white transition-colors">
+                  Audio & Microphones
                 </Link>
               </li>
             </ul>

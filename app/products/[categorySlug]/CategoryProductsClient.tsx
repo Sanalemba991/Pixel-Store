@@ -128,12 +128,12 @@ export default function CategoryProductsClient({
                 className="block"
               >
                 {/* 100% Pure clean image container - NO overlay, NO text inside */}
-                <div className="relative w-full aspect-[3/4] bg-[#f5f5f5] overflow-hidden flex items-center justify-center">
+                <div className={`relative w-full aspect-[3/4] overflow-hidden flex items-center justify-center ${product.image.startsWith("/products/") ? "bg-white" : "bg-[#f5f5f5]"}`}>
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className={`${product.image.startsWith("/products/") ? "object-contain p-4" : "object-cover"} group-hover:scale-105 transition-transform duration-500 ease-out`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </div>

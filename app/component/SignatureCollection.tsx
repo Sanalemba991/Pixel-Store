@@ -199,7 +199,7 @@ export default function SignatureCollection() {
             </p>
 
             <Link
-              href="/products/cameras/pixel-mono-x"
+              href="/products/cameras/canon-eos-r5-mark-ii"
               className="inline-block text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
             >
               VIEW CAMERA DETAILS →
@@ -215,7 +215,7 @@ export default function SignatureCollection() {
             className="lg:col-span-6 relative flex items-center justify-center"
           >
             <Link
-              href="/products/cameras/pixel-mono-x"
+              href="/products/cameras/canon-eos-r5-mark-ii"
               className="flex flex-col sm:block group w-full max-w-md sm:aspect-[1.2/1] rounded-none p-5 sm:p-10 relative bg-[#fdfdfd] shadow-xl transition-all"
             >
               {/* Camera Square Photo Card (stacked cleanly on mobile, overlapping on sm+) */}
@@ -278,7 +278,7 @@ export default function SignatureCollection() {
             className="lg:col-span-6 relative flex items-center justify-center order-2 lg:order-1"
           >
             <Link
-              href="/products/phones/iphone-pro-titanium"
+              href="/products/cameras/sony-fx3"
               className="flex flex-col sm:block group w-full max-w-md sm:aspect-[1.2/1] bg-black text-white rounded-none p-5 sm:p-10 relative shadow-2xl border border-neutral-900 hover:border-neutral-700 transition-all"
             >
               {/* iPhone square image (stacked cleanly on mobile, overlapping on sm+) */}
@@ -353,7 +353,7 @@ export default function SignatureCollection() {
             </p>
 
             <Link
-              href="/products/phones/iphone-pro-titanium"
+              href="/products/cameras/sony-fx3"
               className="inline-block text-xs font-semibold tracking-widest uppercase text-black hover:text-neutral-600 border-b border-black pb-1 transition-colors cursor-pointer"
             >
               VIEW PRODUCT DETAILS →

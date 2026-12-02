@@ -80,7 +80,7 @@ export default function ProductDetailClient({
                 alt={product.name}
                 fill
                 priority
-                className="object-cover filter contrast-105 transition-all duration-500"
+                className={`${selectedImage.startsWith("/products/") ? "object-contain p-6" : "object-cover"} filter contrast-105 transition-all duration-500`}
                 sizes="(max-width: 1024px) 100vw, 55vw"
               />
 

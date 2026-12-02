@@ -75,12 +75,12 @@ export default function ProductsDirectory() {
             <div key={category.slug} className="group">
               <Link href={`/products/${category.slug}`} className="block">
                 {/* 100% Pure clean image container - NO overlay, NO text inside */}
-                <div className="relative w-full aspect-[3/4] bg-[#f5f5f5] overflow-hidden flex items-center justify-center">
+                <div className={`relative w-full aspect-[3/4] overflow-hidden flex items-center justify-center ${category.image.startsWith("/products/") ? "bg-white" : "bg-[#f5f5f5]"}`}>
                   <Image
                     src={category.image}
                     alt={category.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className={`${category.image.startsWith("/products/") ? "object-contain p-4" : "object-cover"} group-hover:scale-105 transition-transform duration-500 ease-out`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </div>
