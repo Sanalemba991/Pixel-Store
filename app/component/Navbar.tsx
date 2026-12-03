@@ -45,8 +45,8 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 flex flex-col items-center ${isScrolled
-                    ? 'bg-black/90 backdrop-blur-md border-b border-white/10 py-3 shadow-2xl'
-                    : 'bg-transparent py-4 border-b border-transparent'
+                ? 'bg-black/90 backdrop-blur-md border-b border-white/10 py-3 shadow-2xl'
+                : 'bg-transparent py-4 border-b border-transparent'
                 }`}
         >
             <div className="w-full max-w-7xl px-6 sm:px-8 lg:px-12 flex items-center justify-between relative">
@@ -88,8 +88,8 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                     key={link.name}
                                     href={link.href}
                                     className={`relative px-4 sm:px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full flex items-center gap-1.5 ${isActive
-                                            ? 'text-black bg-white shadow-lg'
-                                            : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                                        ? 'text-black bg-white shadow-lg'
+                                        : 'text-neutral-300 hover:text-white hover:bg-white/10'
                                         }`}
                                 >
                                     {link.name}
