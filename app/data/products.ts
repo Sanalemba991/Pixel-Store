@@ -28,7 +28,7 @@ export const CATEGORIES: Category[] = [
     name: "Cameras",
     subtitle: "Full-Frame & Cinema Optical Bodies",
     description: "Engineered for pure tactile handling, unmatched dynamic range, and precision flagship photography and cinema capture.",
-    image: "/camera-hero.jpg",
+    image: "/products/canon-eos-r6-mark-iii.png",
     itemCount: 5,
   },
   {
@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
     name: "Lenses & Optics",
     subtitle: "Pro f/2.8 Constant-Aperture Zoom Optics",
     description: "Crafted with hand-polished elements, zero chromatic aberration, and flagship f/2.8 constant-aperture performance.",
-    image: "/camera-detail.jpg",
+    image: "/products/canon-rf-24-70mm-f28-l-is-usm.jpg",
     itemCount: 5,
   },
   {
