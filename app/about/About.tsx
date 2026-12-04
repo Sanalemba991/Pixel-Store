@@ -632,7 +632,7 @@ export default function AboutPage() {
                 {/* 1. Base Landscape Background */}
                 <div className="absolute inset-0 z-0">
                     <Image
-                        src="/da.png"
+                        src="/banner/about.png"
                         alt="About PixelStore Landscape Banner"
                         fill
                         priority

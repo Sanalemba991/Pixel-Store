@@ -93,7 +93,7 @@ export default function Contact() {
                 {/* 1. Base Landscape Background */}
                 <div className="absolute inset-0 z-0">
                     <Image
-                        src="/da.png"
+                        src="/banner/contact.png"
                         alt="SUPA. FAST. Landscape Banner"
                         fill
                         priority

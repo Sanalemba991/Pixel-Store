@@ -52,7 +52,7 @@ export default function CameraLaunch() {
         >
           <div className="relative aspect-[4/3] sm:aspect-square w-full  shadow-2xl group bg-white">
             <Image
-              src="/camera-hero.jpg"
+              src="/home/camera 1.png"
               alt="Our New Camera Launch"
               fill
               className="object-cover filter  contrast-125 transition-transform duration-700 ease-out group-hover:scale-105"
@@ -77,7 +77,7 @@ export default function CameraLaunch() {
         >
           <div className="relative aspect-square w-full  shadow-xl group bg-white overflow-hidden">
             <Image
-              src="/camera-detail.jpg"
+              src="/home/camera 2.png"
               alt="Camera angle perspective"
               fill
               className="object-cover filter  contrast-125 transition-transform duration-700 ease-out group-hover:scale-105"
@@ -87,7 +87,7 @@ export default function CameraLaunch() {
 
           <div className="relative aspect-square w-full  shadow-xl group bg-white overflow-hidden">
             <Image
-              src="/camera-hand.jpg"
+              src="/home/camera 3.png"
               alt="Camera instant film eject"
               fill
               className="object-cover filter  contrast-125 transition-transform duration-700 ease-out group-hover:scale-105"
