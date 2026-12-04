@@ -11,7 +11,7 @@ const testimonials = [
       'From planning to final delivery, everything was handled with clarity and precision. Their attention to detail and design quality really stood out.',
     author: 'Daniel Karim',
     role: 'Creative Director & Visual Storyteller',
-    portrait: '/testimonial1.jpg',
+    portrait: '/home/faq 1.png',
     pillQuote: 'Chromatic precision & high-calibre ergonomic finesse.',
   },
   {
@@ -20,7 +20,7 @@ const testimonials = [
       'The optical fidelity and build quality completely exceeded my expectations. Having gear that feels tactile and responsive transforms the documentary workflow.',
     author: 'Marcus Vance',
     role: 'Cinematographer & Filmmaker',
-    portrait: '/testimonial2.jpg',
+    portrait: '/home/faq 2.png',
     pillQuote: 'Built like an heirloom with modern optical sharpness.',
   },
   {
@@ -29,7 +29,7 @@ const testimonials = [
       'Their minimalist approach to analog mechanics is genuinely inspiring. It is rare to find hardware where every knob and finish feels intentionally considered.',
     author: 'Elena Rostova',
     role: 'Product Designer & Photographer',
-    portrait: '/testimonial3.jpg',
+    portrait: '/home/faq 4.png',
     pillQuote: 'Tactile perfection that inspires every single frame.',
   },
 ];
