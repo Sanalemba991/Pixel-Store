@@ -7,19 +7,19 @@ import { motion } from 'framer-motion';
 export default function VisionCameras() {
   const photos = [
     {
-      src: '/lifestyle-boat.jpg',
+      src: '/home/Photographer 1.png',
       alt: 'Photographer on boat in Paris',
       caption: 'CANAL PERSPECTIVE',
       direction: -1, // From left
     },
     {
-      src: '/lifestyle-sunset.jpg',
+      src: '/home/Photographer 2.png',
       alt: 'Sunset landscape photographer silhouette',
       caption: 'HORIZON CAPTURE',
       direction: 0, // From center / scale
     },
     {
-      src: '/lifestyle-urban.jpg',
+      src: '/home/Photographer 3.png',
       alt: 'Urban city street photographer with camera',
       caption: 'STREET MONOCHROME',
       direction: 1, // From right
