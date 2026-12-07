@@ -677,7 +677,7 @@ export default function AboutPage() {
                                 className="relative w-[min(68vw,270px)] sm:w-[325px] md:w-[380px] lg:w-[430px] aspect-[270/255] sm:aspect-auto sm:h-[310px] md:h-[365px] lg:h-[410px] pointer-events-auto"
                             >
                                 <Image
-                                    src="/products/dji-rs-4-mini.png"
+                                    src="/float/Canon RF 100-500mm Telephoto Lens-3.png"
                                     alt={selectedBag.name}
                                     fill
                                     priority

@@ -124,25 +124,30 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
             <div className="w-full max-w-7xl px-6 sm:px-8 lg:px-12 flex items-center justify-between relative">
                 {/* Brand Logo - ALWAYS VISIBLE */}
                 <Link href="/" className="flex items-center gap-3 group z-10">
-                    <div className="w-10 h-10 rounded-xl bg-white text-black flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-all duration-200 border border-white/20">
-                        <svg
-                            className="w-5 h-5 text-black"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                            />
-                            <circle cx="12" cy="13" r="3" />
-                        </svg>
+                    <div className="relative w-14 h-12 sm:w-16 sm:h-14   flex items-center justify-center group-hover:scale-105 transition-all duration-200  overflow-hidden shrink-0">
+                        <Image
+                            src="/logo.png"
+                            alt="Pixel Store Logo"
+                            fill
+                            sizes="64px"
+                            priority
+                            className="object-contain p-0.5"
+                        />
                     </div>
                     <div className="flex flex-col">
-                        <span className="text-lg md:text-xl font-sans tracking-[0.2em] font-extrabold text-white group-hover:text-neutral-300 transition-colors uppercase">
-                            PIXEL<span className="text-neutral-400 font-light ml-1">STORE</span>
+                        <span
+                            className={`text-lg md:text-xl font-sans tracking-[0.2em] font-extrabold transition-colors uppercase ${isScrolled
+                                ? 'text-white group-hover:text-neutral-300'
+                                : 'text-black group-hover:text-neutral-700'
+                                }`}
+                        >
+                            PIXEL
+                            <span
+                                className={`font-light ml-1 transition-colors ${isScrolled ? 'text-neutral-400' : 'text-neutral-700'
+                                    }`}
+                            >
+                                STORE
+                            </span>
                         </span>
                         <span className="text-[9px] tracking-[0.25em] uppercase text-neutral-400 font-mono -mt-0.5">
                             Monochrome Studio
