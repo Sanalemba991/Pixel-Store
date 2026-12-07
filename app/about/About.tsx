@@ -733,7 +733,7 @@ export default function AboutPage() {
                             Founded in Dubai in 2018, PixelStore was born out of frustration with impersonal tech retailers and questionable grey market inventory. We set out to build a trusted destination where camera enthusiasts and smartphone power users could get hands-on experience, genuine warranty coverage, and sincere advice.
                         </p>
                         <p className="text-base leading-relaxed text-black/70 mb-8">
-                            Today, from our Dubai showroom and studio to our online store serving all emirates, we continue to treat every customer like a fellow creator. We believe in helping you invest in the right gear that elevates your craft.
+                            Today, operating as PixelStore under <span className="font-semibold text-black">Lovosis Technology LLC</span>, from our Dubai showroom and studio to our online store serving all emirates, we continue to treat every customer like a fellow creator. We believe in helping you invest in the right gear that elevates your craft.
                         </p>
                         <div className="grid grid-cols-2 gap-4 border-t border-black/10 pt-6">
                             <div>

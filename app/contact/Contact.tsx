@@ -68,10 +68,10 @@ export default function Contact() {
                 </svg>
             ),
             title: "Direct Phone & WhatsApp",
-            value: "+971 4 392 8110",
+            value: "+971 56 916 5676",
             desc: "Mon – Sat from 9:00 AM to 8:30 PM (GST)",
             actionText: "Chat on WhatsApp",
-            actionHref: "https://wa.me/97143928110",
+            actionHref: "https://wa.me/971569165676",
         },
         {
             icon: (
@@ -80,10 +80,10 @@ export default function Contact() {
                 </svg>
             ),
             title: "Direct Concierge Email",
-            value: "concierge@pixelstore.ae",
+            value: "sales1@pixelstoredubai.com",
             desc: "Response guaranteed within 2 hours on business days",
             actionText: "Send Direct Email",
-            actionHref: "mailto:concierge@pixelstore.ae",
+            actionHref: "mailto:sales1@pixelstoredubai.com",
         },
     ];
 
@@ -102,7 +102,7 @@ export default function Contact() {
         },
         {
             q: "How can corporate or production studios request custom quotes?",
-            a: "You can reach our enterprise desk directly at enterprise@pixelstore.ae for VAT-compliant bulk invoicing.",
+            a: "You can reach our enterprise desk directly at sales1@pixelstoredubai.com for VAT-compliant bulk invoicing.",
         },
     ];
 
@@ -474,7 +474,7 @@ export default function Contact() {
                             </p>
                             <div className="pt-4">
                                 <a
-                                    href="mailto:concierge@pixelstore.ae"
+                                    href="mailto:sales1@pixelstoredubai.com"
                                     className="inline-block px-8 py-3 rounded-full bg-black text-white text-[11px] font-bold tracking-widest uppercase hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
                                 >
                                     Ask Us Directly
