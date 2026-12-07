@@ -236,7 +236,7 @@ export default function ProductDetailClient({
 
       {/* Related Products within this Category */}
       {relatedProducts && relatedProducts.length > 0 && (
-        <section className="py-20 bg-white border-t border-neutral-200 px-6 sm:px-10 lg:px-16">
+        <section className="py-20 bg-[#f8f9fa] border-t border-neutral-200 px-6 sm:px-10 lg:px-16">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-10">
               <div>
@@ -255,31 +255,38 @@ export default function ProductDetailClient({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {relatedProducts.map((rel) => (
-                <Link
-                  key={rel.id}
-                  href={`/products/${rel.categorySlug}/${rel.slug}`}
-                  className="group block bg-[#f8f9fa] border border-neutral-200 p-5 hover:border-black hover:bg-white hover:shadow-xl transition-all duration-300"
-                >
-                  <div className="relative aspect-[4/3] w-full mb-4 bg-white border border-neutral-200 overflow-hidden">
-                    <Image
-                      src={rel.image}
-                      alt={rel.name}
-                      fill
-                      className="object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </div>
-                  <h3 className="text-base font-sans font-bold text-[#111111] group-hover:text-neutral-700 transition-colors">
-                    {rel.name}
-                  </h3>
-                  <div className="flex justify-end items-center mt-3 pt-3 border-t border-neutral-200">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 group-hover:text-black font-bold">
-                      Inspect →
-                    </span>
-                  </div>
-                </Link>
+                <div key={rel.id} className="group">
+                  <Link
+                    href={`/products/${rel.categorySlug}/${rel.slug}`}
+                    className="block"
+                  >
+                    {/* 100% Pure clean image container - NO overlay, NO text inside */}
+                    <div className={`relative w-full aspect-[3/4] overflow-hidden flex items-center justify-center ${rel.image.startsWith("/products/") ? "bg-white" : "bg-[#f5f5f5]"}`}>
+                      <Image
+                        src={rel.image}
+                        alt={rel.name}
+                        fill
+                        className={`${rel.image.startsWith("/products/") ? "object-contain p-4" : "object-cover"} group-hover:scale-105 transition-transform duration-500 ease-out`}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      />
+                    </div>
+
+                    {/* All data strictly OUTSIDE & BELOW the image */}
+                    <div className="pt-3 pb-1">
+                      <span className="block text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase text-neutral-500">
+                        {rel.badge || rel.categorySlug.replace("-", " ")}
+                      </span>
+                      <h3 className="text-xs sm:text-sm font-sans font-bold tracking-wide uppercase text-neutral-900 mt-0.5 group-hover:text-neutral-600 transition-colors">
+                        {rel.name}
+                      </h3>
+                      <p className="text-[10px] font-sans uppercase tracking-wider text-neutral-400 mt-0.5 line-clamp-1">
+                        {rel.tagline || (rel.specs?.length ? `${rel.specs.length} COLORES` : "3 COLORES")}
+                      </p>
+                    </div>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>

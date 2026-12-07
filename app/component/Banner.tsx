@@ -9,7 +9,7 @@ const bagVariants = [
     {
         id: 1,
         name: 'Monochrome Matte Messenger',
-        image: '/duos.png',
+        image: '/products/canon-rf-70-200mm-f28-l-is-usm-z.png',
         thumb: '/das.png',
         tag: 'SPECIAL EDITION',
         desc: 'Precision-engineered shock absorbing partitions protect your vintage lenses and camera body. Built with weather-resistant heavy duck canvas and genuine full-grain leather.',

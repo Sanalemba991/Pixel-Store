@@ -560,8 +560,8 @@ export const PRODUCTS: Product[] = [
     description:
       "Bringing studio NTG acoustic clarity to cameras, smartphones, and computers, the VideoMic NTG features an auto-sensing 3.5mm/USB-C output, stepless gain knob, -20dB safety channel, and 30+ hour USB-C rechargeable battery.",
     badge: "Broadcast Grade",
-    image: "/products/rode-videomic-ntg.jpg",
-    gallery: ["/products/rode-videomic-ntg.jpg"],
+    image: "/products/RØDE VideoMic NTG.png",
+    gallery: ["/products/RØDE VideoMic NTG.png"],
     specs: [
       { label: "Polar Pattern", value: "Supercardioid Condenser" },
       { label: "Frequency Range", value: "20Hz – 20kHz" },

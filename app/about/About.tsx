@@ -130,35 +130,35 @@ const journeyPhotos = [
         tag: "Inaugural Hub",
         title: "PixelStore Opens in Dubai",
         desc: "Started as a dedicated camera and mobile counter with authentic advice and handpicked lenses.",
-        src: "/camera-hero.jpg",
+        src: "/about/slider.png",
     },
     {
         year: "2020",
         tag: "UAE Nationwide",
         title: "Seven Emirates Delivery",
         desc: "Launched our full online catalog with rapid delivery across Dubai, Abu Dhabi, and all seven emirates.",
-        src: "/lifestyle-urban.jpg",
+        src: "/about/slider2.png",
     },
     {
         year: "2022",
         tag: "Creative Studio",
         title: "Hands-on Experience Studio",
         desc: "Opened our camera studio so creators and filmmakers can test bodies and sensors before purchase.",
-        src: "/camera-hand.jpg",
+        src: "/about/slider3.png",
     },
     {
         year: "2024",
         tag: "Authorised Partner",
         title: "Global Brand Reseller",
         desc: "Officially certified as an authorised reseller for leading international camera and smartphone makers.",
-        src: "/camera-detail.jpg",
+        src: "/about/slider4.png",
     },
     {
         year: "2026",
         tag: "50,000+ Community",
         title: "50,000+ Creators Milestone",
         desc: "More than 50,000 visual artists, photographers, and customers trust PixelStore for their essential gear.",
-        src: "/lifestyle-sunset.jpg",
+        src: "/about/slider5.png",
     },
 ];
 
@@ -677,7 +677,7 @@ export default function AboutPage() {
                                 className="relative w-[min(68vw,270px)] sm:w-[325px] md:w-[380px] lg:w-[430px] aspect-[270/255] sm:aspect-auto sm:h-[310px] md:h-[365px] lg:h-[410px] pointer-events-auto"
                             >
                                 <Image
-                                    src={selectedBag.image}
+                                    src="/products/dji-rs-4-mini.png"
                                     alt={selectedBag.name}
                                     fill
                                     priority
