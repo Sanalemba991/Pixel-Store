@@ -51,16 +51,11 @@ const unsplash = (id, w = 1200) =>
 
 const IMG = {
     story: "https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=1200&q=80", // modern store showroom
-    gimbals: "/home/camera 3.png", // gimbal and camera lens rig
-    cameras: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80", // pro camera with lens
-    studio: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80", // cameras in studio
+    gimbals: "/about/Cinematic Gimbal and Lens Showcase.png", // gimbal and camera lens rig
+    cameras: "/about/Cinematic Camera Gear Showcase.png", // pro camera with lens
+    studio: "/about/Polaroid Camera Flanked by Canon and Sony.png", // cameras in studio
     showroom: "/about/first.png", // lit storefront window
-    team: [
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80", // Omar: man smiling
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80", // Priya: woman professional
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80", // Daniel: man with glasses
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80", // Layla: woman smiling
-    ],
+
 };
 
 /* =====================================================================
