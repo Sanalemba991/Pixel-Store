@@ -27,14 +27,51 @@ export default function ProductDetailClient({
     message: `Hello, I would like to enquire about the ${product.name}.`,
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleEnquirySubmit = (e: React.FormEvent) => {
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setIsEnquiryOpen(false);
-    }, 2500);
+    setSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: product.id,
+          productName: product.name,
+          productSlug: product.slug,
+          categorySlug: product.categorySlug,
+          categoryName: product.categoryName,
+          productImage: product.image,
+          ...enquiryForm,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to send product enquiry.");
+      }
+
+      setSubmitted(true);
+      setEnquiryForm({
+        name: "",
+        email: "",
+        phone: "",
+        message: `Hello, I would like to enquire about the ${product.name}.`,
+      });
+      setTimeout(() => {
+        setSubmitted(false);
+        setIsEnquiryOpen(false);
+      }, 2500);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -368,12 +405,19 @@ export default function ProductDetailClient({
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs font-mono text-red-600 bg-red-50 border border-red-200 px-3 py-2">
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-3.5 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 cursor-pointer"
+                      disabled={submitting}
+                      className="w-full py-3.5 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer"
                     >
-                      Send Product Enquiry
+                      {submitting ? "Sending Enquiry..." : "Send Product Enquiry"}
                     </button>
                   </div>
                 </form>

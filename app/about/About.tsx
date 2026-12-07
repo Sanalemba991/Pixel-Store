@@ -51,10 +51,10 @@ const unsplash = (id, w = 1200) =>
 
 const IMG = {
     story: "https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=1200&q=80", // modern store showroom
-    phones: "https://images.unsplash.com/photo-1511707171634-5f897ff02543?auto=format&fit=crop&w=1200&q=80", // modern smartphone
+    gimbals: "/home/camera 3.png", // gimbal and camera lens rig
     cameras: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80", // pro camera with lens
     studio: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80", // cameras in studio
-    showroom: "https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=1200&q=80", // lit storefront window
+    showroom: "/about/first.png", // lit storefront window
     team: [
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80", // Omar: man smiling
         "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80", // Priya: woman professional
@@ -313,11 +313,14 @@ function Illustration({ kind }) {
     };
     return (
         <svg viewBox="0 0 120 120" className="h-1/2 w-1/2 text-black/70" {...common}>
-            {kind === "phone" && (
+            {kind === "gimbal" && (
                 <>
-                    <rect x="34" y="12" width="52" height="96" rx="10" />
-                    <path d="M52 20h16" />
-                    <circle cx="60" cy="98" r="3" />
+                    <rect x="42" y="20" width="36" height="24" rx="4" />
+                    <circle cx="60" cy="32" r="7" />
+                    <path d="M36 32h-8v24h32" />
+                    <path d="M60 44v46" />
+                    <rect x="54" y="62" width="12" height="24" rx="4" />
+                    <path d="M40 104l20-14 20 14" />
                 </>
             )}
             {kind === "camera" && (
@@ -792,18 +795,18 @@ export default function AboutPage() {
             <section className="w-full px-8 md:px-16 py-20 md:py-28">
                 <Heading className="max-w-2xl">Two things, done properly.</Heading>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-black/65">
-                    We focus on mobile phones and cameras so we can know them better than
-                    anyone, and stock only what we are happy to recommend.
+                    We focus on gimbals, camera lenses, and cameras so we can know them
+                    better than anyone, and stock only what we are happy to recommend.
                 </p>
 
                 <div className="mt-14 grid gap-10 md:grid-cols-2">
                     {[
                         {
-                            title: "Mobile phones",
-                            text: "Flagship and mid-range smartphones from the brands people trust, sealed and covered by warranty. We help you compare chips, cameras and battery life so you buy the one that fits how you actually use it.",
-                            items: ["Latest flagships", "Everyday value phones", "Cases and chargers", "Trade-in advice"],
-                            src: IMG.phones,
-                            kind: "phone",
+                            title: "Gimbals & camera lenses",
+                            text: "Precision 3-axis gimbals, prime and f/2.8 zoom lenses, and stabilized cinema rigs from the brands creators trust. We help you pair the right optics and stabilizers so every shot stays sharp and smooth.",
+                            items: ["3-axis camera gimbals", "Prime & zoom lenses", "Pocket & action stabilizers", "Filters & lens mounts"],
+                            src: IMG.gimbals,
+                            kind: "gimbal",
                         },
                         {
                             title: "Cameras and lenses",
@@ -990,42 +993,7 @@ export default function AboutPage() {
             </section>
 
             {/* TEAM */}
-            <section className="bg-neutral-50 py-20 md:py-28">
-                <div className="w-full px-8 md:px-16">
-                    <Heading className="max-w-xl">The people behind the counter.</Heading>
-                    <p className="mt-5 max-w-xl text-lg leading-relaxed text-black/65">
-                        A small team of phone and camera enthusiasts who answer your
-                        questions the way we would want ours answered.
-                    </p>
-                    <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
-                        {team.map((p, i) => (
-                            <motion.div
-                                key={p.name}
-                                variants={reveal}
-                                custom={i}
-                                initial="hidden"
-                                whileInView="show"
-                                viewport={view}
-                            >
-                                <Frame className="!p-2">
-                                    <Photo
-                                        src={IMG.team[i]}
-                                        alt={p.name}
-                                        kind="person"
-                                        className="aspect-[3/4] w-full"
-                                    />
-                                </Frame>
-                                <h3
-                                    className="mt-5 text-xl font-bold tracking-tight"
-                                >
-                                    {p.name}
-                                </h3>
-                                <p className="mt-1 text-sm text-black/55">{p.role}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+
         </main>
     );
 }

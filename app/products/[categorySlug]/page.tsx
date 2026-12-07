@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Navbar from "../../component/Navbar";
 import Footer from "../../component/Footer";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function CategoryPage({ params }: PageProps) {
+async function CategoryContent({ params }: PageProps) {
   const { categorySlug } = await params;
   const category = getCategoryBySlug(categorySlug);
 
@@ -38,11 +38,17 @@ export default async function CategoryPage({ params }: PageProps) {
 
   const products = getProductsByCategory(categorySlug);
 
+  return <CategoryProductsClient category={category} products={products} />;
+}
+
+export default function CategoryPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-white text-black flex flex-col selection:bg-black selection:text-white">
       <Navbar />
       <main className="flex-1 w-full">
-        <CategoryProductsClient category={category} products={products} />
+        <Suspense fallback={<div className="min-h-[70vh] bg-[#f8f9fa]" />}>
+          <CategoryContent params={params} />
+        </Suspense>
       </main>
       <Footer />
     </div>

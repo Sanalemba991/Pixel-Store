@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Navbar from "../../../component/Navbar";
 import Footer from "../../../component/Footer";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default async function ProductDetailPage({ params }: PageProps) {
+async function ProductDetailContent({ params }: PageProps) {
   const { categorySlug, productSlug } = await params;
   const product = getProductBySlug(productSlug);
 
@@ -46,11 +46,17 @@ export default async function ProductDetailPage({ params }: PageProps) {
     (p) => p.slug !== product.slug
   );
 
+  return <ProductDetailClient product={product} relatedProducts={related} />;
+}
+
+export default function ProductDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-white text-black flex flex-col selection:bg-black selection:text-white">
       <Navbar />
       <main className="flex-1 w-full">
-        <ProductDetailClient product={product} relatedProducts={related} />
+        <Suspense fallback={<div className="min-h-[70vh] bg-[#f8f9fa]" />}>
+          <ProductDetailContent params={params} />
+        </Suspense>
       </main>
       <Footer />
     </div>

@@ -14,15 +14,37 @@ export default function Contact() {
         message: "",
     });
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
     const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setSubmitted(true);
-        setTimeout(() => {
-            setSubmitted(false);
+        setSubmitting(true);
+        setSubmitError("");
+
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data?.error || "Failed to send message.");
+            }
+            setSubmitted(true);
             setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-        }, 5000);
+            setTimeout(() => {
+                setSubmitted(false);
+            }, 5000);
+        } catch (err) {
+            setSubmitError(
+                err instanceof Error ? err.message : "Something went wrong. Please try again."
+            );
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     const contactMethods = [
@@ -296,13 +318,21 @@ export default function Contact() {
                                         />
                                     </div>
 
+                                    {/* Error Message */}
+                                    {submitError && (
+                                        <p className="text-xs font-mono text-red-600 border-l-2 border-red-600 pl-3 py-1">
+                                            {submitError}
+                                        </p>
+                                    )}
+
                                     {/* Submit Button */}
                                     <div>
                                         <button
                                             type="submit"
-                                            className="px-9 py-3 rounded-full bg-black text-white text-[11px] font-bold tracking-widest uppercase hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
+                                            disabled={submitting}
+                                            className="px-9 py-3 rounded-full bg-black text-white text-[11px] font-bold tracking-widest uppercase hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm cursor-pointer"
                                         >
-                                            Send
+                                            {submitting ? "Sending..." : "Send"}
                                         </button>
                                     </div>
                                 </form>
