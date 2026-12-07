@@ -57,7 +57,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed font-light">
-              Discover Pixel Store in Dubai—operating under <span className="text-white font-normal">Lovosis Technology LLC</span>—your premier destination for high-end optical gear, heirloom analogue cameras, and precision lenses. Engineered for creators dedicated to timeless photography.
+              Discover Pixel Store in Dubai—by <span className="text-white font-normal">Lovosis Technology LLC</span>—your premier destination for high-end optical gear, heirloom analogue cameras, and precision lenses. Engineered for creators dedicated to timeless photography.
             </p>
           </motion.div>
 
@@ -154,10 +154,15 @@ export default function Footer() {
                 <svg className="w-4 h-4 text-white mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
-                <span>
+                <a
+                  href="https://www.google.com/maps/place/78CQ%2BJ4+Lovosis+Technology+-+Head+Office+-+Al+Khabaisi+-+Deira+-+Dubai+-+United+Arab+Emirates/data=!4m2!3m1!1s0x8ce10a8bcb0ef457:0x98d487dd76e5ec5?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI1LjMuMRgAINeCAypALDEwMDgyNjQ3NSw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OEICSU4%3D&skid=e4540b66-98be-474e-a239-40644dcc1871"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
                   Baghlaf Building Showroom<br />
                   No.5 Satellite Market Naif Deira - Dubai, UAE
-                </span>
+                </a>
               </div>
 
               {/* Phone */}
@@ -245,7 +250,7 @@ export default function Footer() {
             Developed by <span className="text-white font-semibold">Lovosis Technology LLC</span>
           </p>
           <p>
-            Copyright © 2026 Pixel Store, under Lovosis Technology LLC. All rights reserved.
+            Copyright © 2026 Pixel Store by Lovosis Technology LLC. All rights reserved.
           </p>
         </div>
       </div>
