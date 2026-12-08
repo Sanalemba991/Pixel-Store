@@ -99,8 +99,8 @@ export const PRODUCTS: Product[] = [
     description:
       "Sony's fifth-generation full-frame all-rounder integrates a 33MP partially-stacked Exmor RS CMOS sensor and dedicated AI processing unit for 30 fps blackout-free bursts and 7K-oversampled 4K 60p video.",
     badge: "New Release",
-    image: "/products/sony-a7-v.webp",
-    gallery: ["/products/sony-a7-v.webp"],
+    image: "/products/sony-a7-v.png",
+    gallery: ["/products/sony-a7-v.png"],
     specs: [
       { label: "Sensor", value: "33.0MP Partially-Stacked Exmor RS CMOS" },
       { label: "Processor", value: "BIONZ XR2 + AI Processing Unit" },

@@ -9,7 +9,7 @@ const bagVariants = [
     {
         id: 1,
         name: 'Monochrome Matte Messenger',
-        image: '/float/Canon EOS R5 Mark II Camera Body-2.png',
+        image: '/products/Sony Alpha 7 Mirrorless Camera Body.png',
         thumb: '/das.png',
         tag: 'SPECIAL EDITION',
         desc: 'Precision-engineered shock absorbing partitions protect your vintage lenses and camera body. Built with weather-resistant heavy duck canvas and genuine full-grain leather.',
