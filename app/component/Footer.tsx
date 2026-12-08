@@ -57,7 +57,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed font-light">
-              Discover Pixel Store in Dubai—by <span className="text-white font-normal">Lovosis Technology LLC</span>—your premier destination for high-end optical gear, heirloom analogue cameras, and precision lenses. Engineered for creators dedicated to timeless photography.
+              Welcome to Pixel Store Dubai by <span className="text-white font-normal">Lovosis</span> – your trusted destination for the latest cameras, accessories &amp; mobiles in the UAE.
             </p>
           </motion.div>
 
@@ -203,23 +203,21 @@ export default function Footer() {
               {/* Social Round Circle Buttons */}
               <div className="flex items-center gap-3 pt-2">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/share/1Bjj5aNvMp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Facebook"
                   className="w-8 h-8 bg-neutral-900 hover:bg-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer text-white"
                 >
                   <span className="text-xs font-bold font-serif">f</span>
                 </a>
 
-                <a
-                  href="#"
-                  aria-label="X"
-                  className="w-8 h-8 bg-neutral-900 hover:bg-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer text-white"
-                >
-                  <span className="text-xs font-bold font-sans">𝕏</span>
-                </a>
+
 
                 <a
-                  href="#"
+                  href="https://www.instagram.com/pixelstore_dubai"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="w-8 h-8 bg-neutral-900 hover:bg-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer text-white"
                 >
