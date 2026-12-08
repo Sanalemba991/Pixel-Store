@@ -649,7 +649,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: -80 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative md:absolute md:left-8 lg:left-14 md:top-6 lg:top-8 z-10 self-start md:self-auto"
+                            className="relative md:absolute md:left-8 lg:left-14 md:top-6 lg:top-8 z-20 self-start md:self-auto"
                         >
                             <h1
                                 className="text-[clamp(3.6rem,18vw,6.25rem)] md:text-[16vw] lg:text-[14vw] font-black leading-none tracking-tight select-none uppercase font-sans scale-y-[1.1] origin-top-left"
@@ -669,7 +669,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                            className="relative z-20 mx-auto flex items-center justify-center -my-3 sm:-my-4 md:my-0 md:-translate-y-2"
+                            className="relative z-10 mx-auto flex items-center justify-center -my-3 sm:-my-4 md:my-0 md:-translate-y-2"
                         >
                             <motion.div
                                 animate={{ y: [0, -10, 0] }}
@@ -692,7 +692,7 @@ export default function AboutPage() {
                             initial={{ opacity: 0, x: 80 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-                            className="relative md:absolute md:right-8 lg:right-14 md:bottom-8 lg:bottom-12 z-10 self-end md:self-auto text-right"
+                            className="relative md:absolute md:right-8 lg:right-14 md:bottom-8 lg:bottom-12 z-20 self-end md:self-auto text-right"
                         >
                             <span
                                 className="inline-block text-[clamp(4rem,19.5vw,7rem)] md:text-[18vw] lg:text-[15.5vw] font-serif italic font-normal leading-none tracking-tight select-none text-white/95 scale-y-[1.1] origin-bottom-right"

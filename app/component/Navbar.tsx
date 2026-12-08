@@ -5,45 +5,57 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PRODUCTS } from '../data/products';
+import { CATEGORIES, PRODUCTS } from '../data/products';
 
 interface NavbarProps {
     cartCount?: number;
 }
 
 export default function Navbar({ cartCount = 0 }: NavbarProps) {
+    void cartCount;
     const pathname = usePathname();
     const router = useRouter();
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [productsOpen, setProductsOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [showResults, setShowResults] = useState(false);
     const searchContainerRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const productsDropdownRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
+        handleScroll();
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as Node;
             if (
                 searchContainerRef.current &&
-                !searchContainerRef.current.contains(event.target as Node)
+                !searchContainerRef.current.contains(target)
             ) {
                 setShowResults(false);
                 setSearchOpen(false);
+            }
+            if (
+                productsDropdownRef.current &&
+                !productsDropdownRef.current.contains(target)
+            ) {
+                setProductsOpen(false);
             }
         };
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 setShowResults(false);
                 setSearchOpen(false);
+                setProductsOpen(false);
             }
         };
         document.addEventListener('mousedown', handleClickOutside);
@@ -96,7 +108,7 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
 
     const navLinks = [
         { name: 'Home', href: '/' },
-        { name: 'Products', href: '/products', badge: 'Catalog' },
+        { name: 'Products', href: '/products', hasDropdown: true },
         { name: 'About', href: '/about' },
         { name: 'Contact', href: '/contact' },
     ];
@@ -116,71 +128,149 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
             initial={{ y: -60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 flex flex-col items-center ${isScrolled
-                ? 'bg-black/90 backdrop-blur-md border-b border-white/10 py-3 shadow-2xl'
-                : 'bg-transparent py-4 border-b border-transparent'
-                }`}
+            className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 flex flex-col items-center pointer-events-none"
         >
-            <div className="w-full max-w-7xl px-6 sm:px-8 lg:px-12 flex items-center justify-between relative">
-                {/* Brand Logo - ALWAYS VISIBLE */}
+            <div
+                className={`pointer-events-auto relative w-full max-w-7xl rounded-2xl border transition-all duration-300 px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between ${isScrolled
+                    ? 'bg-[#3f3d3b]/85 backdrop-blur-xl border-white/20 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+                    : 'bg-[#4f4d4b]/65 backdrop-blur-xl border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]'
+                    }`}
+            >
+                {/* Brand Logo */}
                 <Link
                     href="/"
-                    className="flex items-center gap-2.5 sm:gap-3 group z-10 bg-black/80 backdrop-blur-xl px-3 sm:px-4 py-1.5 rounded-full border border-white/15 shadow-2xl transition-all duration-300 hover:border-white/30"
+                    className="flex items-center gap-2.5 sm:gap-3 group z-10 shrink-0"
                 >
-                    <div className="relative w-9 h-8 sm:w-10 sm:h-9 flex items-center justify-center group-hover:scale-105 transition-all duration-200 overflow-hidden shrink-0">
+                    <div className="relative w-8 h-7 sm:w-9 sm:h-8 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 overflow-hidden shrink-0">
                         <Image
                             src="/logo.png"
                             alt="Pixel Store Logo"
                             fill
-                            sizes="40px"
+                            sizes="36px"
                             priority
-                            className="object-contain p-0.5"
+                            className="object-contain"
                         />
                     </div>
                     <div className="flex flex-col leading-none">
-                        <span className="text-sm sm:text-base md:text-lg font-sans tracking-[0.18em] font-extrabold transition-colors uppercase text-white group-hover:text-neutral-300">
+                        <span className="text-xs sm:text-sm md:text-[15px] font-sans tracking-[0.22em] font-semibold transition-colors uppercase text-white group-hover:text-white/85">
                             PIXEL
-                            <span className="font-light ml-1 text-neutral-400 transition-colors">
+                            <span className="font-light ml-1.5 text-white/75">
                                 STORE
                             </span>
                         </span>
-                        <span className="text-[8px] sm:text-[9px] tracking-[0.22em] uppercase font-mono text-neutral-400 mt-0.5">
+                        <span className="text-[7px] sm:text-[8px] tracking-[0.26em] uppercase font-mono text-white/60 mt-1">
                             Monochrome Studio
                         </span>
                     </div>
                 </Link>
 
-                {/* Navigation Capsule Pill (Centered floating capsule) */}
-                <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
-                    <nav className="flex items-center gap-1 bg-black/80 backdrop-blur-xl px-2 sm:px-3 py-1.5 rounded-full border border-white/15 shadow-2xl">
-                        {navLinks.map((link) => {
-                            const isActive = isLinkActive(link.href);
+                {/* Center Navigation Links */}
+                <nav
+                    aria-label="Primary"
+                    className="hidden md:flex items-center gap-7 lg:gap-9"
+                >
+                    {navLinks.map((link) => {
+                        const isActive = isLinkActive(link.href);
+
+                        if (link.hasDropdown) {
                             return (
-                                <Link
+                                <div
                                     key={link.name}
-                                    href={link.href}
-                                    className={`relative px-4 sm:px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full flex items-center gap-1.5 ${isActive
-                                        ? 'text-black bg-white shadow-lg'
-                                        : 'text-neutral-300 hover:text-white hover:bg-white/10'
-                                        }`}
+                                    ref={productsDropdownRef}
+                                    className="relative flex items-center"
+                                    onMouseEnter={() => setProductsOpen(true)}
+                                    onMouseLeave={() => setProductsOpen(false)}
                                 >
-                                    {link.name}
-                                    {link.badge && (
-                                        <span
-                                            className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-tight ${isActive ? 'bg-black text-white' : 'bg-white text-black'
+                                    <div className="relative flex items-center gap-1 py-1">
+                                        <Link
+                                            href={link.href}
+                                            onClick={() => setProductsOpen(false)}
+                                            className={`text-[13px] lg:text-sm tracking-wide transition-colors duration-200 ${isActive
+                                                ? 'text-white font-medium'
+                                                : 'text-white/80 hover:text-white font-normal'
                                                 }`}
                                         >
-                                            {link.badge}
-                                        </span>
-                                    )}
-                                </Link>
-                            );
-                        })}
-                    </nav>
-                </div>
+                                            {link.name}
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => setProductsOpen((prev) => !prev)}
+                                            aria-label="Toggle products categories"
+                                            aria-expanded={productsOpen}
+                                            className="text-white/75 hover:text-white transition-transform duration-200 cursor-pointer p-0.5"
+                                        >
+                                            <svg
+                                                className={`w-3.5 h-3.5 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`}
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                        {isActive && (
+                                            <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-white rounded-full" />
+                                        )}
+                                    </div>
 
-                {/* Right Action Icons: Search Input (expands left) + Magnifier Icon */}
-                <div className="flex items-center gap-2 sm:gap-3 z-30">
+                                    <AnimatePresence>
+                                        {productsOpen && (
+                                            <motion.div
+                                                initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                                                transition={{ duration: 0.16 }}
+                                                className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 z-50"
+                                            >
+                                                <div className="rounded-2xl bg-neutral-950/95 backdrop-blur-xl border border-white/15 shadow-2xl overflow-hidden py-1.5">
+                                                    <Link
+                                                        href="/products"
+                                                        onClick={() => setProductsOpen(false)}
+                                                        className="flex items-center justify-between px-4 py-2.5 text-xs font-medium text-white hover:bg-white/10 transition-colors border-b border-white/10"
+                                                    >
+                                                        <span>All Products</span>
+                                                        <span className="text-[10px] font-mono text-white/50 uppercase">Catalog</span>
+                                                    </Link>
+                                                    {CATEGORIES.map((category) => (
+                                                        <Link
+                                                            key={category.slug}
+                                                            href={`/products/${category.slug}`}
+                                                            onClick={() => setProductsOpen(false)}
+                                                            className="flex items-center justify-between px-4 py-2 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                                                        >
+                                                            <span>{category.name}</span>
+                                                            <span className="text-[10px] text-white/40">{category.itemCount}</span>
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+                            );
+                        }
+
+                        return (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                className={`relative py-1 text-[13px] lg:text-sm tracking-wide transition-colors duration-200 ${isActive
+                                    ? 'text-white font-medium'
+                                    : 'text-white/80 hover:text-white font-normal'
+                                    }`}
+                            >
+                                {link.name}
+                                {isActive && (
+                                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-white rounded-full" />
+                                )}
+                            </Link>
+                        );
+                    })}
+                </nav>
+
+                {/* Right Action Icons: Search, WhatsApp, Phone, Email (+ Mobile Menu) */}
+                <div className="flex items-center gap-4 sm:gap-5 z-30">
                     <div ref={searchContainerRef} className="relative flex items-center justify-end">
                         <form
                             onSubmit={handleSearchSubmit}
@@ -193,7 +283,7 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                         animate={{ width: 'auto', opacity: 1 }}
                                         exit={{ width: 0, opacity: 0 }}
                                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                                        className="absolute right-11 top-0 z-40 overflow-hidden"
+                                        className="absolute right-8 top-1/2 -translate-y-1/2 z-40 overflow-hidden"
                                     >
                                         <div className="relative flex items-center">
                                             <input
@@ -208,9 +298,9 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                                     setSearchQuery(val);
                                                     setShowResults(val.trim().length > 0);
                                                 }}
-                                                placeholder="Search product name..."
+                                                placeholder="Search products..."
                                                 aria-label="Search products"
-                                                className="w-[min(16rem,calc(100vw-7.5rem))] sm:w-60 lg:w-64 h-9 pl-4 pr-8 rounded-full bg-black/95 backdrop-blur-xl border border-white/20 text-xs text-white placeholder:text-neutral-400 focus:outline-none focus:border-white/50 shadow-2xl transition-colors"
+                                                className="w-[min(15rem,calc(100vw-8rem))] sm:w-60 lg:w-64 h-9 pl-4 pr-8 rounded-full bg-neutral-950/95 backdrop-blur-xl border border-white/25 text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-white/60 shadow-2xl transition-colors"
                                             />
                                             {searchQuery && (
                                                 <button
@@ -221,7 +311,7 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                                         searchInputRef.current?.focus();
                                                     }}
                                                     aria-label="Clear search"
-                                                    className="absolute right-2.5 text-neutral-400 hover:text-white text-sm leading-none cursor-pointer"
+                                                    className="absolute right-2.5 text-white/60 hover:text-white text-sm leading-none cursor-pointer"
                                                 >
                                                     ×
                                                 </button>
@@ -236,12 +326,12 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                                 onClick={handleMagnifierClick}
                                 aria-label="Search items"
                                 aria-expanded={searchOpen}
-                                className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer shrink-0 ${searchOpen
-                                    ? 'bg-white text-black border-white shadow-lg'
-                                    : 'bg-white/5 hover:bg-white/15 border-white/10 text-neutral-300 hover:text-white'
+                                className={`p-1 transition-colors cursor-pointer shrink-0 ${searchOpen
+                                    ? 'text-white'
+                                    : 'text-white/80 hover:text-white'
                                     }`}
                             >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24">
                                     <circle cx="11" cy="11" r="7" />
                                     <path strokeLinecap="round" d="M21 21l-4.35-4.35" />
                                 </svg>
@@ -309,12 +399,50 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
                         </AnimatePresence>
                     </div>
 
+                    {/* WhatsApp */}
+                    <a
+                        href="https://wa.me/971569165676"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Chat on WhatsApp"
+                        className="hidden sm:inline-flex p-1 text-white/80 hover:text-green-300 transition-colors"
+                    >
+                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                    </a>
+
+                    {/* Phone */}
+                    <a
+                        href="tel:+971569165676"
+                        aria-label="Call Pixel Store"
+                        className="hidden sm:inline-flex p-1 text-white/80 hover:text-blue-300 transition-colors"
+                    >
+                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </a>
+
+                    {/* Email */}
+                    <a
+                        href="mailto:sales1@pixelstoredubai.com"
+                        aria-label="Email Pixel Store"
+                        className="hidden sm:inline-flex p-1 text-white/80 hover:text-blue-300 transition-colors"
+                    >
+                        <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </a>
+
                     {/* Mobile Hamburger Button */}
                     <button
                         type="button"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="md:hidden w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex flex-col justify-center items-center gap-1.5 text-white transition-colors cursor-pointer"
+                        className="md:hidden w-8 h-8 rounded-lg flex flex-col justify-center items-center gap-1.5 text-white transition-colors cursor-pointer"
                         aria-label="Toggle mobile menu"
+                        aria-expanded={mobileMenuOpen}
                     >
                         <span
                             className={`h-0.5 w-5 bg-white rounded-full transition-transform ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
@@ -333,36 +461,73 @@ export default function Navbar({ cartCount = 0 }: NavbarProps) {
             </div>
 
             {/* Mobile Dropdown Menu */}
-            {mobileMenuOpen && (
-                <div className="md:hidden w-full mt-3 px-6 py-4 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col gap-3 shadow-2xl">
-                    {navLinks.map((link) => {
-                        const isActive = isLinkActive(link.href);
-                        return (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className={`flex items-center justify-between py-2 text-sm font-medium tracking-wider uppercase border-b border-white/5 transition-colors ${isActive ? 'text-white font-bold' : 'text-neutral-300 hover:text-white'
-                                    }`}
-                            >
-                                <span>{link.name}</span>
-                                {link.badge && (
-                                    <span
-                                        className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${isActive ? 'bg-white text-black' : 'bg-neutral-800 text-neutral-300'
-                                            }`}
-                                    >
-                                        {link.badge}
-                                    </span>
-                                )}
-                            </Link>
-                        );
-                    })}
-                    <div className="pt-2 flex items-center justify-between text-neutral-400 text-xs">
-                        <span>Black & White Series</span>
-                        <span className="text-white font-medium">Explore →</span>
-                    </div>
-                </div>
-            )}
+            <AnimatePresence>
+                {mobileMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.2 }}
+                        className="pointer-events-auto md:hidden w-full max-w-7xl mt-2.5 px-6 py-4 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/15 flex flex-col gap-3 shadow-2xl"
+                    >
+                        {navLinks.map((link) => {
+                            const isActive = isLinkActive(link.href);
+                            return (
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`flex items-center justify-between py-2 text-sm tracking-wide border-b border-white/10 transition-colors ${isActive ? 'text-white font-semibold' : 'text-white/75 hover:text-white'
+                                        }`}
+                                >
+                                    <span>{link.name}</span>
+                                    {isActive && (
+                                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                                    )}
+                                </Link>
+                            );
+                        })}
+                        <div className="pt-2 flex items-center justify-between text-white/75">
+                            <span className="text-xs font-mono tracking-wider uppercase text-white/50">
+                                Direct Contact
+                            </span>
+                            <div className="flex items-center gap-4">
+                                <a
+                                    href="https://wa.me/971569165676"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Chat on WhatsApp"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                                    </svg>
+                                </a>
+                                <a
+                                    href="tel:+971569165676"
+                                    aria-label="Call Pixel Store"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                </a>
+                                <a
+                                    href="mailto:sales1@pixelstoredubai.com"
+                                    aria-label="Email Pixel Store"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </motion.header>
     );
 }
