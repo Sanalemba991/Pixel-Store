@@ -9,7 +9,7 @@ const bagVariants = [
     {
         id: 1,
         name: 'Monochrome Matte Messenger',
-        image: '/products/Sony Alpha 7 Mirrorless Camera Body.png',
+        image: '/products/Sony Alpha 7 Mirrorless Camera Front View.png',
         thumb: '/das.png',
         tag: 'SPECIAL EDITION',
         desc: 'Precision-engineered shock absorbing partitions protect your vintage lenses and camera body. Built with weather-resistant heavy duck canvas and genuine full-grain leather.',

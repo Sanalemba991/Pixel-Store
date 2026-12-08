@@ -160,8 +160,8 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  Baghlaf Building Showroom<br />
-                  No.5 Satellite Market Naif Deira - Dubai, UAE
+                  Al Khabaisi, Deira,<br />
+                  Dubai, United Arab Emirates
                 </a>
               </div>
 

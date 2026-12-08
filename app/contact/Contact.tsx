@@ -56,7 +56,7 @@ export default function Contact() {
                 </svg>
             ),
             title: "Visit Our Dubai Hub",
-            value: "PixelStore Experience Studio",
+            value: "Pixel Store",
             desc: "Al Khabaisi, Deira, Dubai, United Arab Emirates",
             actionText: "Get Directions",
             actionHref: "https://www.google.com/maps/place/78CQ%2BJ4+Lovosis+Technology+-+Head+Office+-+Al+Khabaisi+-+Deira+-+Dubai+-+United+Arab+Emirates/data=!4m2!3m1!1s0x8ce10a8bcb0ef457:0x98d487dd76e5ec5?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESBjI1LjMuMRgAINeCAypALDEwMDgyNjQ3NSw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxODY1Myw5NDIyOTgzOSw5NDI3NTE2OEICSU4%3D&skid=e4540b66-98be-474e-a239-40644dcc1871",
