@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 export default function CameraLaunch() {
@@ -33,12 +34,12 @@ export default function CameraLaunch() {
           </p>
 
           <div>
-            <button
-              type="button"
-              className="px-8 py-3.5 bg-black text-white text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-black border-2 border-black transition-all duration-300 cursor-pointer shadow-xl hover:shadow-black/20"
+            <Link
+              href="/about"
+              className="inline-block px-8 py-3.5 bg-black text-white text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-black border-2 border-black transition-all duration-300 cursor-pointer shadow-xl hover:shadow-black/20"
             >
               READ MORE
-            </button>
+            </Link>
           </div>
         </motion.div>
 
